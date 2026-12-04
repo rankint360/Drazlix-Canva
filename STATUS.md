@@ -4,11 +4,12 @@ Last updated: **2026-12-04, America/Los_Angeles**. Read the append-only [Record 
 
 ## Current state
 
-**Sets 1–9 and Code are published and verified. Set 10 is implemented and verified; publication is in progress.** Local tools are operational. Live generative AI is not configured. The developer handoff and GitHub initialization are complete. The verified import and session receipt are recorded in the Register.
+**Sets 1–10 and Code are published and verified.** Local tools are operational. Live generative AI is not configured. The developer handoff and GitHub initialization are complete. The verified import and session receipt are recorded in the Register.
 
 - Video/audio editor: https://drazlix-creative-studio.mah-malik-0485.chatgpt.site/video.html
 - Interactive builder: https://drazlix-creative-studio.mah-malik-0485.chatgpt.site/code.html
-- GitHub set-9 build: `f28add940d10f94f7dec0919bac62796ca42c1a3`; the final session receipt is a subsequent documentation commit.
+- GitHub set-10 build: `9288f61713476296537d8550d794fa2c693a4901`; the final session receipt is a subsequent documentation commit.
+- Files & PDF: https://drazlix-creative-studio.mah-malik-0485.chatgpt.site/files.html
 - Team & Publish: https://drazlix-creative-studio.mah-malik-0485.chatgpt.site/team.html
 - Brand Studio: https://drazlix-creative-studio.mah-malik-0485.chatgpt.site/brand.html
 - Writing, translation and data: https://drazlix-creative-studio.mah-malik-0485.chatgpt.site/words.html
@@ -17,9 +18,9 @@ Last updated: **2026-12-04, America/Los_Angeles**. Read the append-only [Record 
 - Whiteboards: https://drazlix-creative-studio.mah-malik-0485.chatgpt.site/space.html?mode=whiteboard
 - Canonical GitHub: https://github.com/rankint360/Drazlix-Canva (`main`).
 - Private app: https://drazlix-creative-studio.mah-malik-0485.chatgpt.site
-- Last published application source: `522feb04809498f07b6dce09b153e90ec5eaf6e4`.
-- Deployment: `appgdep_6b12747c4790819181f15e8ba0e9fdec`, succeeded.
-- Version: `appgprj_6b10fa5695448191b492439fc7a8cea5~appgver_1fda402b422c8191a22b651c5bd3bbab`.
+- Last published application source: `589b0ffa977c4be049d856692b0ccb371ba455fc`.
+- Deployment: `appgdep_6b12ac2f54dc8191958735ed2b3d23dd`, succeeded.
+- Version: `appgprj_6b10fa5695448191b492439fc7a8cea5~appgver_8d1b898a20c88191a1ed81adbf66c21e`.
 - GitHub source is public; the Site audience remains owner-private.
 - Stack: static vanilla JS, SVG/Canvas, Web Worker, IndexedDB. Set 6 adds Service Worker caching, same-browser collaboration and an optional durable Node sync service; no managed remote backend/account system is deployed.
 
@@ -81,7 +82,7 @@ The **connection points are implemented**, but these capabilities are unavailabl
 
 ## In progress
 
-- All twenty suites passed in the combined regression. PDF rendering/structural/encryption checks and final source/license/doc scans passed. GitHub/private publication and final receipts are in progress.
+- No implementation or publication is pending. Set 10 is privately published; all twenty suites passed in the combined regression. Independent PDF/encryption/rendering checks and final source/license/doc scans passed. Exact source/deployment receipts are recorded above and in R012.
 - No live provider integration or scheduled synchronization is configured.
 
 ## Next suggested build order
