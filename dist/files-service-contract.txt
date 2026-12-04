@@ -1,0 +1,22 @@
+Drazlix File Studio — conversion integration contract (schema1)
+
+GET <endpoint>, optional Authorization: Bearer <session token>
+-> {name:"File service",operations:["pdf-to-docx","office-to-pdf","ocr-pdf","video-convert","digital-sign","advanced-compress"]}
+Advertise only actually supported operations. Client keeps credentials in memory, clears password/token inputs and does not persist them in workfiles/URLs. HTTPS required, loopback HTTP allowed for development. Endpoint URL credentials/fragments rejected. CORS exact Origin, GET/POST/OPTIONS and Content-Type/Authorization; credentials:omit. Keys/certificates belong on the server, not in app source.
+
+POST same endpoint after explicit selected-file upload consent:
+{schema:1,operation:"...",file:{name,mime,data:"data:<mime>;base64,..."},instructions:"up to3000 characters"}
+File <=25 MB; JSON body <=35 MB. MIME/name are untrusted: service must inspect actual file signatures, limits, archive expansion, content and operation compatibility. Do not fetch arbitrary source URLs, execute Office macros/PDF JavaScript or expose passwords/file content in logs. Configure authentication, authorization, quotas, malware/content policy, cancellation and isolated conversion workers. Certificate signing requires the user's authorized signing identity and a real trust workflow; local visual marks are not cryptographic signatures.
+
+Output:
+{file:{name:"converted.pdf",mime:"application/pdf",data:"data:application/pdf;base64,..."}}
+Allowed MIME: application/pdf; application/vnd.openxmlformats-officedocument.wordprocessingml.document; application/vnd.openxmlformats-officedocument.presentationml.presentation; image/png; image/jpeg; image/webp; video/mp4; video/webm; text/plain.
+No HTML, JavaScript, executables, macros, arbitrary scripts or remote result URLs. Client checks bounded base64, decoded <=25 MB, basic PDF/image/video/Office signatures and safe filenames. Office archives require content types and reject macro/executable entry names. This is not an antivirus or signature-validity certification. PDF result is rendered via script-disabled PDF.js before explicit download/import; other results are not executed. No automatic apply, source replacement or certificate-trust claim.
+
+GET timeout15s; POST timeout180s; streamed response max36 MB. Cancellation invalidates late results even if an adapter ignores AbortSignal. Errors/invalid formats do not overwrite original files. Selecting a new source resets consent. PDF rendering/worker jobs have separate local bounds. No provider/account/billing/signing credentials are preconfigured or fixture-tested as live.
+
+Local extension API for trusted app-owned adapters:
+DrazlixFilesService.register({name,operations,convert:async(request,signal)=>typedResult})
+This is a developer interface; network responses cannot register or inject JS. Built-in modules are declared in the App UI and bundled in source, not loaded as arbitrary remote plugins.
+
+Local PDF tools do not call this service. Password protection/compression use qpdf WebAssembly in an isolated worker, without uploads or persisted passwords. Opening encrypted sources requires a valid existing password. Workfiles contain unlocked source documents/visual signature imagery in plaintext and no passwords. Output copies should be reviewed independently before sharing. See FILE-UTILITIES.md for capabilities, limits, licenses and evidence.

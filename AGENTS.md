@@ -63,3 +63,11 @@ The owner explicitly requested: “Push each build and updates to this repo afte
 - Preserve content snapshots and restore-as-new-revision without rolling back sharing/comments/planner. Clear active private content/previews after revoked access; prior authorized downloaded copies are not remotely revocable.
 - Calendar planning is not automatic delivery. Keep publishing/hosting/print actions explicit, provider idempotency and accepted-job receipts distinct from delivery/order completion. Hosting defaults private and requires a matching audience receipt. No email-send operation or paid order is authorized merely by generating a design/proof.
 - Do not add unattended social posting or change Site visibility without explicit scope. Remote team/hosting/social/print services are not preconfigured; retain both team suites for these changes.
+
+## File Studio and PDF utilities
+
+- Preserve original documents. PDF overlays are not native text replacement/redaction, visual signatures are not certificate signatures, and reconstructed text/DOCX are approximate. Keep these distinctions in UI and records.
+- Retain canonical AcroForms for unchanged single-source native exports. Refuse form page reorganization unless raster flattening is explicitly chosen; never silently create orphaned form widgets. XFA requires a specialized service.
+- Local password protection/decryption uses qpdf WebAssembly. Never persist/log opening passwords or automatically send them to adapters. Worker jobs are bounded/cancellable; plaintext workfiles include document/signature data and must remain an explicit export.
+- Service results are typed, size/magic checked and reviewed; never evaluate remote extension scripts/macros. Tokens remain session-only. Preserve explicit file-upload consent, cancellation and output-type checks.
+- Vendored PDF resources/worker/WASM/fonts/notices are deployable source; keep the precise PDF ZIP ignore exception. Use npm run vendor:files from pinned dependencies when updating assets and retain licenses. Run both files suites and inspect rendered PDF outputs after meaningful PDF changes.

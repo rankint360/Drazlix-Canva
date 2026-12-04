@@ -4,7 +4,7 @@ Last updated: **2026-12-04, America/Los_Angeles**. Read the append-only [Record 
 
 ## Current state
 
-**Sets 1–9 and Code are published and verified.** Local tools are operational. Live generative AI is not configured. The developer handoff and GitHub initialization are complete. The verified import and session receipt are recorded in the Register.
+**Sets 1–9 and Code are published and verified. Set 10 is implemented and verified; publication is in progress.** Local tools are operational. Live generative AI is not configured. The developer handoff and GitHub initialization are complete. The verified import and session receipt are recorded in the Register.
 
 - Video/audio editor: https://drazlix-creative-studio.mah-malik-0485.chatgpt.site/video.html
 - Interactive builder: https://drazlix-creative-studio.mah-malik-0485.chatgpt.site/code.html
@@ -44,6 +44,8 @@ Last updated: **2026-12-04, America/Los_Angeles**. Read the append-only [Record 
 | Set 5: captions/exports | Editable timed captions, SRT/VTT, burned-in text, WebM, runtime-supported native MP4, GIF, WAV, PNG, project JSON/drafts | Real-time video export ≤120s/1280px; GIF ≤6s/480px/10fps; other formats require service |
 | Set 5: AI connections | 14 video/audio operation entry points with typed results, preview/apply, discovery, cancellation and session tokens | No live provider configured; all generation/transcription/translation/dubbing fixtures only |
 | Set-4 Code completion | Calculator, quiz, flashcards, poll, timer and checklist recipes; editable JSON; sandboxed preview; standalone HTML; connected code operation | Six validated experience types, no arbitrary generated script execution or shared poll backend |
+| Set 10: PDFs/files | PDF page merge/order/remove/extract/rotate, Unicode/image overlays, watermarks/numbers, visual signatures, native compression, explicit raster flattening, local AES-256 R6/password import, workfiles and design/PPTX/DOCX/image/text bridges | Approximate text reconstruction, not general PDF object editing; XFA/form reorganization restrictions; visual signatures are not certificates; plaintext workfiles |
+| Set 10: converters/apps | PNG/JPEG/WebP and native WebM/runtime MP4 conversion; bundled local engines and six-operation typed conversion adapter | No live OCR, complex Office/layout, certificate signing or extra-codec provider; native MP4 remains capability-gated |
 | Set 9: collaboration | Live SSE and local-tab edits/cursors, per-project ACL, private listings, comments/mentions/tasks, shared templates, content snapshots/restore, merge/conflict recovery and authenticated queues | Optional reference service must be deployed/configured; local identities are unverified; field merge, not character CRDT; no SSO/invitation/email notifications |
 | Set 9: planning/publishing | Timezone/DST planner + ICS, website/email HTML/EML composer, proportional channel copies, PNG/HTML/PDF downloads, 300 DPI print proofs/specs; social/hosting/checkout adapter | No live social scheduler, general hosting account, email sender, print order/payment/fulfillment or CMYK/prepress service configured |
 | Set 8: brand management | Kits/logos/imagery/system fonts/palettes/guidelines, four template recipes, reusable controlled designs, locked elements, assigned multi-approver reviews/comments/history and PNG/JSON release | Local identities are unverified; controls apply within Brand Studio; no custom font hosting, notifications or cross-editor DRM |
@@ -55,9 +57,11 @@ Last updated: **2026-12-04, America/Los_Angeles**. Read the append-only [Record 
 | Set 6: present/export | Presenter/audience windows, current/next page, timer, notes, blackout, captions; editable PPTX core objects/chart workbook/notes; HTML, PDF/print, PNG/SVG/ZIP/JSON | Web transitions/interactions are retained in HTML, not PPTX; HTML notes omitted unless explicitly included; static fallbacks documented |
 | Set 6: collaboration/offline | Same-browser edit merging/presence; reference authenticated HTTP rooms, revisions, durable files, offline outbox and reconnect merge/conflict copies; cached visual workspace/presenter | Remote endpoint must be run/configured; no managed cloud accounts, character-level OT/CRDT or per-user room roles; session token re-entry after reload |
 
-Detailed limits and rights: [photo notes](dist/PHOTO-README.txt), [creative notes](CREATIVE-TOOLS.md), [AI notes](AI-TOOLS.md), [video/Code notes](VIDEO-TOOLS.md), [visual-workspace notes](SPACE-TOOLS.md), [writing/data notes](WRITING-DATA-TOOLS.md), [brand notes](BRAND-TOOLS.md), [collaboration/publishing notes](COLLABORATION-PUBLISHING.md).
+Detailed limits and rights: [photo notes](dist/PHOTO-README.txt), [creative notes](CREATIVE-TOOLS.md), [AI notes](AI-TOOLS.md), [video/Code notes](VIDEO-TOOLS.md), [visual-workspace notes](SPACE-TOOLS.md), [writing/data notes](WRITING-DATA-TOOLS.md), [brand notes](BRAND-TOOLS.md), [collaboration/publishing notes](COLLABORATION-PUBLISHING.md), [file-utility notes](FILE-UTILITIES.md).
 
 ## Requires connection / not yet delivered as live AI
+
+- Set 10 OCR, complex Office/PDF layout conversion, certificate-based signing and unsupported codecs need qualified file services. Local visual marks and AES-256 PDF opening protection work without providers. [File contract](dist/files-service-contract.txt).
 
 - Set 9 remote team collaboration needs the included team service deployed with HTTPS/member access. Actual social delivery, hosted user pages, and print checkout/fulfillment need configured publishing providers. No email delivery is built. [Team/publishing contracts](dist/team-service-contract.txt).
 
@@ -77,12 +81,12 @@ The **connection points are implemented**, but these capabilities are unavailabl
 
 ## In progress
 
-- No implementation or publication is pending. Set 9 is privately published; all eighteen suites passed across regression/continuation, and the two team suites passed again after final response-order protection. The first run’s legacy quiz assertion passed unchanged on rerun. Source/deployment receipts are recorded above and in R011.
+- All twenty suites passed in the combined regression. PDF rendering/structural/encryption checks and final source/license/doc scans passed. GitHub/private publication and final receipts are in progress.
 - No live provider integration or scheduled synchronization is configured.
 
 ## Next suggested build order
 
-Sets 5–9 and the pending Code feature were explicitly requested. The remaining items below are recommendations, not claims of completed work.
+Sets 5–10 and the pending Code feature were explicitly requested. The remaining items below are recommendations, not claims of completed work.
 
 1. **Connect one real creative provider through a server adapter.** Choose provider/model, deployment, credentials and budget with the owner. Implement the documented creative/photo/writing-data/brand-design contracts; include access control, quotas, CORS, bounded assets, cancellation and URL/PDF SSRF defenses. Validate a real image and a real editing round trip before marking live AI complete.
 2. **Add long-running generation jobs and durable generated assets** if video/3D providers need more than the current three-minute request window. Keep keys server-side and record model/version/cost/rights metadata.
@@ -93,6 +97,6 @@ Sets 5–9 and the pending Code feature were explicitly requested. The remaining
 ## Verification and session completion
 
 - Prior app checks passed: Studio/template/generator/export workflows; photo pixel/geometry/mask/SVG/round-trip behavior; typography/media playback and motion export; AI local workflows and all 16 fixture adapter operations; desktop/mobile layout and persistence.
-- `npm run check` passed. All eighteen browser suites passed across regression/continuation runs; both team suites passed again after final response-order protection. Tests include real SSE/cursors across authenticated contexts, ACL/private listings/historical reads/revocation, merge and outbox recovery, task inbox, metadata-preserving version restore, timezone/DST/ICS, website/email exports, 300 DPI PNG, and all five provider fixture operations. A legacy quiz assertion passed unchanged on rerun. No real social delivery, public user page, email or print purchase was performed. npm audit reported zero vulnerabilities; dependency lockfile is retained.
+- `npm run check` passed; all twenty suites passed in the combined Microsoft Edge regression. Set 10 verified native PDF organization/overlays/Unicode, visual signatures, AES-256 R6/encrypted import/password clearing, compression/flattening, canonical AcroForm preservation, workfiles/design/PPTX/DOCX/images/text, image conversion, six authenticated adapter fixtures/cancellation and actual playable native WebM. pypdf independently confirmed wrong-key rejection/correct-key decryption, and Poppler-rendered PDFs were visually inspected. Final npm audit reported zero vulnerabilities after renewing turn-scoped network access. No live OCR/certificate-signing/complex Office provider or native MP4 qualification is claimed.
 - GitHub initial import `79cfbc0b9503b86a9b3ddb9dad9b425ada008054` was fetched into a fresh clone; all 95 tracked file blobs matched the prepared source, and the bundled original history verified. The session receipt is a subsequent documentation commit.
 - Every future session must update this file and the Register, commit intended files and push GitHub. See [AGENTS.md](AGENTS.md). A push is complete only after the remote branch SHA matches the local pushed commit.
