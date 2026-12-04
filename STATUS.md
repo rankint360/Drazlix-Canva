@@ -4,7 +4,7 @@ Last updated: **2026-12-04, America/Los_Angeles**. Read the append-only [Record 
 
 ## Current state
 
-**Sets 1–11 and Code are published and verified. Set 12 is built and verified; publication is in progress.** Local tools are operational. Live generative AI is not configured. The developer handoff and GitHub initialization are complete. The verified import and session receipt are recorded in the Register.
+**Sets 1–12 and Code are published and verified.** Local tools are operational. Live generative AI is not configured. The developer handoff and GitHub initialization are complete. The verified import and session receipt are recorded in the Register.
 
 - Video/audio editor: https://drazlix-creative-studio.mah-malik-0485.chatgpt.site/video.html
 - Interactive builder: https://drazlix-creative-studio.mah-malik-0485.chatgpt.site/code.html
@@ -18,13 +18,15 @@ Last updated: **2026-12-04, America/Los_Angeles**. Read the append-only [Record 
 - Whiteboards: https://drazlix-creative-studio.mah-malik-0485.chatgpt.site/space.html?mode=whiteboard
 - Canonical GitHub: https://github.com/rankint360/Drazlix-Canva (`main`).
 - Private app: https://drazlix-creative-studio.mah-malik-0485.chatgpt.site
-- Last published application source: `3ca7bed4c661232790242942fa1893abcba24e00`.
-- Deployment: `appgdep_6b12bd0823d0819191324e4f2857324d`, succeeded.
-- Version: `appgprj_6b10fa5695448191b492439fc7a8cea5~appgver_67b53038001481918951fd0dc28fe42b`.
+- Last published application source: `8fb7f1fa298674e76f7e4e2cc186ef7c70afabec`.
+- Deployment: `appgdep_6b12cb1d01c48191823b3acca6dce90c`, succeeded.
+- Version: `appgprj_6b10fa5695448191b492439fc7a8cea5~appgver_4347667c30908191a64ae03bddf62e93`.
 - GitHub source is public; the Site audience remains owner-private.
 - Stack: static vanilla JS, SVG/Canvas, Web Worker, IndexedDB. Set 6 adds Service Worker caching, same-browser collaboration and an optional durable Node sync service; no managed remote backend/account system is deployed.
 
 ## Set 12 — Premium and organization features
+
+Published: https://drazlix-creative-studio.mah-malik-0485.chatgpt.site/organization.html . GitHub build: `76baba3adf707574c5156b7153003cb5bd940a4d`; final deployment receipts are in a subsequent documentation commit. No build remains in progress.
 
 Verification: all 24 suites passed in a combined Microsoft Edge regression. Focused org/apps suites, syntax/JSON checks, handoff links, diff review, credential-pattern scan and zero-vulnerability npm audit passed. Desktop/mobile screenshots were inspected; all three size-pack ZIP entries were independently parsed and validated.
 
