@@ -4,20 +4,21 @@ Last updated: **2026-12-03, America/Los_Angeles**. Read the append-only [Record 
 
 ## Current state
 
-**Sets 1–7 and Code are published and verified. Set 8 is implemented and verified; publication is in progress.** Local tools are operational. Live generative AI is not configured. The developer handoff and GitHub initialization are complete. The verified import and session receipt are recorded in the Register.
+**Sets 1–8 and Code are published and verified.** Local tools are operational. Live generative AI is not configured. The developer handoff and GitHub initialization are complete. The verified import and session receipt are recorded in the Register.
 
 - Video/audio editor: https://drazlix-creative-studio.mah-malik-0485.chatgpt.site/video.html
 - Interactive builder: https://drazlix-creative-studio.mah-malik-0485.chatgpt.site/code.html
-- GitHub set-7 build: `bf1087a6677b8aeb657f76908bd8a9f6731eaf66`; the final session receipt is a subsequent documentation commit.
+- GitHub set-8 build: `63a7a3456b5b23de6d9c0778062062d4f1980fee`; the final session receipt is a subsequent documentation commit.
+- Brand Studio: https://drazlix-creative-studio.mah-malik-0485.chatgpt.site/brand.html
 - Writing, translation and data: https://drazlix-creative-studio.mah-malik-0485.chatgpt.site/words.html
 - Presentations: https://drazlix-creative-studio.mah-malik-0485.chatgpt.site/space.html
 - Documents: https://drazlix-creative-studio.mah-malik-0485.chatgpt.site/space.html?mode=document
 - Whiteboards: https://drazlix-creative-studio.mah-malik-0485.chatgpt.site/space.html?mode=whiteboard
 - Canonical GitHub: https://github.com/rankint360/Drazlix-Canva (`main`).
 - Private app: https://drazlix-creative-studio.mah-malik-0485.chatgpt.site
-- Last published application source: `5e6990971cfa34c5c2dac10ca45d8f04046402f5`.
-- Deployment: `appgdep_6b1268a979dc8191a6a667f1a323318e`, succeeded.
-- Version: `appgprj_6b10fa5695448191b492439fc7a8cea5~appgver_29213fb4e5348191808ca84456714dac`.
+- Last published application source: `5e2d6115ebac39ad781d3743afffac3d82c139c8`.
+- Deployment: `appgdep_6b126d2a53d081919d4630be10082a47`, succeeded.
+- Version: `appgprj_6b10fa5695448191b492439fc7a8cea5~appgver_16630cbc072c8191bc78931212028e0e`.
 - GitHub source is public; the Site audience remains owner-private.
 - Stack: static vanilla JS, SVG/Canvas, Web Worker, IndexedDB. Set 6 adds Service Worker caching, same-browser collaboration and an optional durable Node sync service; no managed remote backend/account system is deployed.
 
@@ -71,14 +72,14 @@ The **connection points are implemented**, but these capabilities are unavailabl
 
 ## In progress
 
-- All sixteen suites passed in the combined regression; final brand suites passed again after draft-recovery support. Private publication and final GitHub receipts are in progress.
+- No implementation or publication is pending. Set 8 is privately published; all sixteen suites passed in the combined regression, and the final brand suites passed again after draft recovery. Source/deployment receipts are recorded above and in R010.
 - No live provider integration or scheduled synchronization is configured.
 
 ## Next suggested build order
 
 Sets 5–8 and the pending Code feature were explicitly requested. The remaining items below are recommendations, not claims of completed work.
 
-1. **Connect one real creative provider through a server adapter.** Choose provider/model, deployment, credentials and budget with the owner. Implement the documented creative/photo/writing-data contracts; include access control, quotas, CORS, bounded assets, cancellation and URL/PDF SSRF defenses. Validate a real image and a real editing round trip before marking live AI complete.
+1. **Connect one real creative provider through a server adapter.** Choose provider/model, deployment, credentials and budget with the owner. Implement the documented creative/photo/writing-data/brand-design contracts; include access control, quotas, CORS, bounded assets, cancellation and URL/PDF SSRF defenses. Validate a real image and a real editing round trip before marking live AI complete.
 2. **Add long-running generation jobs and durable generated assets** if video/3D providers need more than the current three-minute request window. Keep keys server-side and record model/version/cost/rights metadata.
 3. **Improve adaptive layouts and complex extraction** beyond proportional resize and flat-color separation. Preserve editable schema and existing exports; add checks against real, authorized input images.
 4. **Decide the next product feature set with the owner.** Managed cloud projects/accounts/per-user sharing, expanded media licensing, advanced multitrack video editing and GLB viewing are possible extensions. Basic visual-workspace collaboration now exists through tabs or the optional room service.
