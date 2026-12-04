@@ -75,3 +75,8 @@ Priority is a Drazlix product judgment, not a Canva requirement:
 5. **Deeper editors and enterprise operation** — multitrack video, file import fidelity, spreadsheet/data connectors, SSO/provisioning/billing and stock licensing.
 
 No application behavior was changed for this comparison. The 25-suite application review remains recorded under R015; this research update uses documentation/link checks rather than claiming another application test run.
+
+
+## 2026-12-04 implementation follow-up
+
+This file is the research baseline. The subsequent 0.13.0 build adds durable local shared Forms/results-to-Sheets, XLSX sheets/filters/conditional highlights/local refresh, overlapping video tracks, talking recording/audience sessions, supported editable PPTX/PSD/PDF-compatible AI imports, generic flattened DeviceCMYK PDF, common local accounts/projects and local multipage publication/counts. See [LOCAL-COMPLETION.md](LOCAL-COMPLETION.md) and [STATUS.md](STATUS.md) for current supported limits. These updates do not imply lossless imports, cloud hosting, live AI, external delivery or enterprise identity are complete.

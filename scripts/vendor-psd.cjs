@@ -1,0 +1,3 @@
+const fs=require('node:fs');fs.copyFileSync('node_modules/ag-psd/dist/bundle.js','dist/vendor/ag-psd.js');fs.copyFileSync('node_modules/ag-psd/LICENSE','dist/vendor/ag-psd-LICENSE.txt');console.log('Copied pinned upstream browser bundle and license.');
+
+const path=require('node:path');for(const name of ['pako','base64-js']){const base=path.dirname(require.resolve(name+'/package.json',{paths:[path.dirname(require.resolve('ag-psd'))]}));for(const license of ['LICENSE','LICENSE.txt'])if(fs.existsSync(path.join(base,license))){fs.copyFileSync(path.join(base,license),'dist/vendor/'+name+'-LICENSE.txt');break}}

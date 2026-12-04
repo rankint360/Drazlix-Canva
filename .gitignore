@@ -18,3 +18,5 @@ test-results/
 !dist/vendor/pdf/pdf-resources.zip
 
 .org-space/
+
+.local-suite/

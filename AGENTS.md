@@ -32,7 +32,7 @@ The owner explicitly requested: “Push each build and updates to this repo afte
 - `space-sw.js` caches static workspace/presenter assets only. Never cache authenticated room requests, tokens or user project data there. Retain offline reload and queue-recovery tests when changing these files.
 - Remote collaboration is optional and not preconfigured on the hosted Site. `scripts/collaboration-server.cjs` is the reference service; `.local-sync` contains user room data and must remain ignored. Tokens come from the environment/page session, never source or exported links.
 - Conflicts must preserve a recoverable copy. Do not replace the merge/outbox logic with silent last-writer overwrites. This is revision-based collaboration, not a character-level CRDT.
-- Standalone HTML omits speaker notes by default; keep inclusion explicit. PPTX/editable project exports contain notes. Forms/polls are local viewer-session interactions unless a collection backend is separately implemented.
+- Standalone HTML omits speaker notes by default; keep inclusion explicit. PPTX/editable project exports contain notes. Embedded exported forms remain viewer-session interactions. Hub shared Forms and live audience sessions use the bundled /local backend; never imply that static hosting runs it.
 
 ## Hosting
 
@@ -86,3 +86,11 @@ The owner explicitly requested: “Push each build and updates to this repo afte
 - Organization identities/roles/plan/usage are server-owned. Protect independent approvals, last active owner, suspended access and CAS revisions. Run one org service writer per store; do not share its JSON directory across processes. Ignore .org-space user data.
 - Bound Apps gateway must fail closed on organization checks and reserve usage before provider egress. Count uncertain provider outcomes; never automatically retry a reserved request across restart. Browser member tokens cannot call gateway-only routes; never expose orgToken in browser discovery or logs. Policies apply only to the bound gateway, not other services.
 - Run both org and apps suites when changing entitlements/gateway binding; document remaining identity/billing/provisioning work in ORGANIZATION.md and STATUS.md.
+
+
+## Common local workspace
+
+- `scripts/local-service.cjs` holds local credentials, shared projects, Forms, audience rooms and multipage sites. `.local-suite/` is private ignored user data. Keep salted password hashes, HttpOnly sessions, Origin/Host validation, private-result authorization, revisions, last-owner guards and atomic rollback. One writer per directory.
+- Common policies protect server-held records, not independently downloaded/local copies. Older remote services retain separate authorization; do not claim unified enterprise identity or SSO/SCIM. Never cache /local requests in the service worker.
+- Preserve editable import warnings and bounds. PDF-compatible AI is approximate PDF reconstruction; legacy PostScript AI is unsupported. DeviceCMYK export is flattened generic conversion, not ICC press qualification.
+- Run local-workflows-qa and local-service-qa for these changes; retain offline synchronization checks after service-worker changes. Vendor PSD from pinned ag-psd and preserve dependency license notices.

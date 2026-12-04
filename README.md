@@ -28,7 +28,7 @@ npm run check
 npm test
 ```
 
-Run an affected subset with `npm test -- video-qa.cjs video-service-qa.cjs code-qa.cjs`. The tests start their own local server on port 8080; stop an existing preview first. To use an installed Microsoft Edge instead of downloaded Chromium, set `DRAZLIX_BROWSER_CHANNEL=msedge`. The twenty-five suites use Playwright, Sharp and jsQR only as development dependencies. Test media and screenshots go to ignored `tests/artifacts/`. Model integration tests use fixtures, not paid services. Dependency versions are declared in `package.json` and pinned by `package-lock.json`; use `npm ci` for reproducible installs.
+Run an affected subset with `npm test -- video-qa.cjs video-service-qa.cjs code-qa.cjs`. The tests start their own local server on port 8080; stop an existing preview first. To use an installed Microsoft Edge instead of downloaded Chromium, set `DRAZLIX_BROWSER_CHANNEL=msedge`. The twenty-seven suites use Playwright, Sharp and jsQR only as development dependencies. Test media and screenshots go to ignored `tests/artifacts/`. Model integration tests use fixtures, not paid services. Dependency versions are declared in `package.json` and pinned by `package-lock.json`; use `npm ci` for reproducible installs.
 
 ## What is included
 
@@ -107,3 +107,7 @@ Open `/apps.html` for set 11. Local creative apps work immediately; external acc
 ## Premium and organization features
 
 Open `/organization.html` for plan previews, the original content library, size packs, member administration, approvals, policy and usage. Real permissions/usage are enforced by an optional organization service and its Apps gateway binding. See [ORGANIZATION.md](ORGANIZATION.md) for configuration, contracts and remaining billing/identity/stock integration work.
+
+## Local completion workflows
+
+Run npm start and open `/hub.html` to initialize the shared local workspace. XLSX data controls, multitrack video, talking presentations/audience sessions, PPTX/PSD/PDF-compatible AI import and CMYK export are covered in [LOCAL-COMPLETION.md](LOCAL-COMPLETION.md). The default runner now has 27 suites.
