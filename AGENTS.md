@@ -55,3 +55,11 @@ The owner explicitly requested: “Push each build and updates to this repo afte
 - Keep role/identity checks in the server; never trust a browser-provided actor/status/audit field. Authors cannot self-approve; decisions belong to assigned reviewers and the current design/kit/template versions. Edits and upstream version changes reset review.
 - Preserve locked block and underlying asset equality, palette/font/image/logo checks, typed generation, preview/cancellation/stale protection and server revision checks at release. Exported copies outside Brand Studio are not DRM protected.
 - Session member/provider tokens must never enter IndexedDB, exports, URLs or tracked member configuration. Run both brand suites when changing these flows. No managed team backend/SSO or live brand-design provider is preconfigured.
+
+## Team collaboration and publishing
+
+- `team.html` uses a separate per-project ACL/SSE service. Keep its identity/token mapping, private listings, historical reads, presence and stream revocation checks server-side. Object keys must use own-property checks for ACL lookups; inherited names cannot grant access. Local role switching is unverified simulation.
+- Serialize document saves and use revisions; keep three-way merge, inverse Undo, recoverable conflicts and service/member/project-scoped outbox. Reauthenticate before restoring queued remote edits. Never persist tokens in drafts, receipts, query links or exports. `.team-space` is ignored user data.
+- Preserve content snapshots and restore-as-new-revision without rolling back sharing/comments/planner. Clear active private content/previews after revoked access; prior authorized downloaded copies are not remotely revocable.
+- Calendar planning is not automatic delivery. Keep publishing/hosting/print actions explicit, provider idempotency and accepted-job receipts distinct from delivery/order completion. Hosting defaults private and requires a matching audience receipt. No email-send operation or paid order is authorized merely by generating a design/proof.
+- Do not add unattended social posting or change Site visibility without explicit scope. Remote team/hosting/social/print services are not preconfigured; retain both team suites for these changes.

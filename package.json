@@ -1,6 +1,6 @@
 {
   "name": "drazlix-creative-studio",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "private": true,
   "description": "Browser-local graphic design, photo editing, typography, and connected AI creative tools.",
   "scripts": {
@@ -8,7 +8,8 @@
     "check": "node scripts/check.cjs",
     "test": "node tests/run.cjs",
     "sync:serve": "node scripts/collaboration-server.cjs",
-    "brand:serve": "node scripts/brand-server.cjs"
+    "brand:serve": "node scripts/brand-server.cjs",
+    "team:serve": "node scripts/team-server.cjs"
   },
   "devDependencies": {
     "jsqr": "^1.4.0",

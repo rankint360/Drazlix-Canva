@@ -1,0 +1,39 @@
+Drazlix Team & Publish — schema 1 contracts
+
+TEAM SERVICE (optional Node reference, scripts/team-server.cjs)
+Configure DRAZLIX_TEAM_MEMBERS: unique {id,name,role:"admin"|"member",token} records, admin required, tokens>=24 chars. Env: DRAZLIX_TEAM_PORT(default8793), DRAZLIX_TEAM_DIR(default.team-space, ignored), DRAZLIX_TEAM_ORIGINS(exact allowlist). Bind loopback, deploy behind your own HTTPS/SSE-compatible proxy for remote use. No managed service is preconfigured.
+
+All calls use Authorization: Bearer <member token>, credentials:omit. No token in URLs. Exact CORS GET/POST/OPTIONS, Authorization/Content-Type. Cache-Control:no-store. Authenticate every read/write/SSE subscription; recheck project ACL before serialized writes and before stream updates. Server maps actor identity; client role/status cannot grant access. Team admin can administer all projects. Project owner is creator, editor can edit/restore/plan, commenter can comment/assign, viewer can read/export. Owner/admin alone shares and publishes template status.
+
+GET /team -> {actor:{id,name,role},members:[...no tokens...],projects:[{id,name,ownerId,acl,isTemplate,docRev,metaRev,updated}]}; only accessible projects listed.
+POST /projects {document:<drazlix-space-1>,name?} ->201 {project}; or {fromTemplate:<accessible template project id>,name?}. New ACL is creator-only; clone drops source history/comments/tasks/planner/sharing authority.
+GET /projects/<id> -> {project} (document/comments/planner/saved publication/ACL/version metadata, no historical document bodies).
+POST /projects/<id> bodies:
+- {type:"document",baseRevision:<docRev>,name,document}. Validated bounded content; editor required, docRev CAS, new content snapshot. Conflict409 includes latest authorized project.
+- {type:"restore",baseRevision,versionId}. Editor; restores snapshot as NEW revision without rolling back ACL/comments/tasks/planner.
+- {type:"permissions",baseMetaRevision,acl:{memberId:"owner"|"editor"|"commenter"|"viewer"}}. Owner/admin only, valid configured members, creator ownership retained. Omit a member to revoke.
+- {type:"template",value:boolean}. Owner/admin only; template is shared only through its own ACL.
+- {type:"comment",text,mentions:[memberId],assignee:""|memberId,due:"YYYY-MM-DD"|"",pageId,blockId:""|id}. Non-viewer; mentioned/assigned members require project membership, anchor must currently exist. Server supplies id/actor/time.
+- {type:"resolve",commentId,value:boolean}. Author/assignee/editor may resolve/reopen; viewer cannot.
+- {type:"plan",baseMetaRevision,entry:{id,channel,caption,zone:<IANA>,scheduledAt:<ISO instant>,state:"draft"|"ready"|"scheduled",jobId:""|id}}; or {type:"plan",baseMetaRevision,remove:id}. Editor; metadata CAS. Scheduled record requires job id; receipt was supplied by authorized editor, not verified with social platform by this service.
+- {type:"page-content",baseMetaRevision,content:{title,subtitle,body,cta,link,footer,color}}. Editor, safe typed page/email content, metadata CAS.
+- {type:"presence",pageId,cursor:null|{x,y}}. Authenticated project member; actor name/id from server, bounded coordinates, ephemeral TTL10s. Does not create a version.
+GET /projects/<id>/versions/<versionId> -> {version:{id,revision,actor,at,label,document}}, current access required; evicted versions404.
+GET /projects/<id>/events via fetch Authorization (not EventSource query) -> text/event-stream, data JSON events {type:"ready"}, {type:"changed",docRev,metaRev}, {type:"presence",peers:[{id,name,pageId,cursor}]}, {type:"revoked"}. Revocation ends the stream. Proxy must disable SSE buffering; heartbeat15s. Clients reconnect and refetch; edits use bounded field merge, not character OT/CRDT.
+
+Mutations return {project}; errors401bad token,403permission/origin,409revision,422invalid content/capacity,400invalid JSON. Bounded8MB requests; document max4MB; limits in COLLABORATION-PUBLISHING.md. Atomic temp-file/rename writes serialize by project. Creation capacity is serialized. Keep .team-space backed up/private and out of Git. Member token lifecycle, TLS, monitoring, at-rest protection and deployment are operator responsibilities.
+
+Client outbox is service/member/project-scoped; reconnect/reauthenticate before reading/applying it. Same-field conflicts persist recovery copies. Remote access revocation clears active content, comments and previews; it cannot revoke earlier downloaded/local copies. Local role switching is unverified simulation and is never imported as remote authority.
+
+PUBLISHING PROVIDER (separate service; no live account preconfigured)
+GET <endpoint> -> {name,operations:["social-schedule","social-cancel","host-page","unpublish-page","print-checkout"]}
+POST same endpoint with optional session bearer and {schema:1,operation,...payload}. HTTPS; loopback HTTP allowed for tests. Request credentials omitted; keys belong server-side. Discovery15s, operations180s, bounded response1MB. No arbitrary JS/HTML result is executed. Returned links must be HTTPS without embedded credentials.
+
+social-schedule payload {idempotencyKey,entry:{id,channel,caption,zone,scheduledAt,...},projectId,revision,artwork:"data:image/png;base64,..."}
+-> {jobId:<1..160 chars>,scheduledAt:<exact requested instant>}. Service owns platform account authorization, validated media, durable scheduling/jobs, idempotency, time zones, retries, cancellation and delivery status. Client stores accepted receipt before updating planner. Accepted != delivered. After cancelling, use a fresh entry for a new attempt if cancelled keys remain idempotent.
+social-cancel payload {jobId,idempotencyKey} -> {cancelled:true} only after confirmed cancellation.
+host-page payload {idempotencyKey:<project/content/audience hash>,audience:"private"|"public",title,html:<app-generated static HTML>} -> {url:"https://...",audience:<same requested audience>}. Defaultprivate. Service must enforce requested access, sanitize/serve on an isolated origin, own publishing/storage/custom-domain operations, and support unpublishing. Client does not independently qualify provider access controls.
+unpublish-page payload {url,idempotencyKey} -> {unpublished:true}.
+print-checkout payload {spec:{product,name,w,h,bleed,quantity,dpi:300,colorSpace:"RGB",pixelWidth,pixelHeight,notice},artwork:<PNG>,idempotencyKey} -> {url:"https://...checkout"}. Return checkout/quote for user review. Do not charge/place an order automatically. Actual specifications, prices, material availability, taxes, payment, shipping/fulfillment belong to provider. Proof presets are not a production catalog or CMYK/prepress guarantee.
+
+Social/hosting/print requests are explicit UI actions with confirmations; no real external delivery/order is made by fixtures. Email is design/export only, no email-send operation. Calendar export is planning only, not a scheduler. No background browser timer or Codex automation delivers posts. Receipts are retained separately in local IndexedDB, without credentials; inspect uncertain receipts before retrying external requests.
