@@ -4,13 +4,16 @@ Last updated: **2026-12-03, America/Los_Angeles**. Read the append-only [Record 
 
 ## Current state
 
-**Feature sets 1–4 are published. Set 5 and the pending Code item are implemented and verified; publication is in progress.** Local tools are operational. Live generative AI is not configured. The developer handoff and GitHub initialization are complete. The verified import and session receipt are recorded in the Register.
+**Five feature sets and the pending set-4 Code builder are implemented, verified and published on the existing private Site.** Local tools are operational. Live generative AI is not configured. The developer handoff and GitHub initialization are complete. The verified import and session receipt are recorded in the Register.
 
+- Video/audio editor: https://drazlix-creative-studio.mah-malik-0485.chatgpt.site/video.html
+- Interactive builder: https://drazlix-creative-studio.mah-malik-0485.chatgpt.site/code.html
+- GitHub set-5 build: `5c104ea5d50d6532972c1c8374cc6509f13a8520`; the final session receipt is a subsequent documentation commit.
 - Canonical GitHub: https://github.com/rankint360/Drazlix-Canva (`main`).
 - Private app: https://drazlix-creative-studio.mah-malik-0485.chatgpt.site
-- Last published application source: `4ca295d2c41dcd36c148bada52f55f56c364b6a3`.
-- Deployment: `appgdep_6b12317de728819180653edd188717dc`, succeeded.
-- Version: `appgprj_6b10fa5695448191b492439fc7a8cea5~appgver_b0a002ecf8048191b61400dcdcab3278`.
+- Last published application source: `cee2c5c0d24f9aea1433273a51750b561218365d`.
+- Deployment: `appgdep_6b1242f7c02081919e5376514d977674`, succeeded.
+- Version: `appgprj_6b10fa5695448191b492439fc7a8cea5~appgver_2da016535ec88191a144dea2a7957ebd`.
 - GitHub source is public; the Site audience remains owner-private.
 - Stack: static vanilla JS, SVG/Canvas, Web Worker, IndexedDB. No server, accounts, cloud document storage or live collaboration.
 
@@ -34,7 +37,7 @@ Last updated: **2026-12-03, America/Los_Angeles**. Read the append-only [Record 
 | Set 5: audio/recording | Source/track audio mixing, WAV extraction, local EQ/compression/voice effects, center reduction, onset-based Beat Sync; mic/camera/screen capture | Simple signal processing; browser permissions/codec support; recording capped at 60 seconds |
 | Set 5: captions/exports | Editable timed captions, SRT/VTT, burned-in text, WebM, runtime-supported native MP4, GIF, WAV, PNG, project JSON/drafts | Real-time video export ≤120s/1280px; GIF ≤6s/480px/10fps; other formats require service |
 | Set 5: AI connections | 14 video/audio operation entry points with typed results, preview/apply, discovery, cancellation and session tokens | No live provider configured; all generation/transcription/translation/dubbing fixtures only |
-| Pending set-4 Code | Calculator, quiz, flashcards, poll, timer and checklist recipes; editable JSON; sandboxed preview; standalone HTML; connected code operation | Six validated experience types, no arbitrary generated script execution or shared poll backend |
+| Set-4 Code completion | Calculator, quiz, flashcards, poll, timer and checklist recipes; editable JSON; sandboxed preview; standalone HTML; connected code operation | Six validated experience types, no arbitrary generated script execution or shared poll backend |
 
 Detailed limits and rights: [photo notes](dist/PHOTO-README.txt), [creative notes](CREATIVE-TOOLS.md), [AI notes](AI-TOOLS.md), [video/Code notes](VIDEO-TOOLS.md).
 
@@ -52,7 +55,7 @@ The **connection points are implemented**, but these capabilities are unavailabl
 
 ## In progress
 
-- Set 5 and Code: implementation is complete; all nine regression suites passed; private Site deployment and GitHub receipts are in progress.
+- No implementation work is in progress. Set 5 and Code passed all nine suites plus the final targeted checks; the private Site deployment succeeded and the GitHub build was verified.
 - No provider integration or additional feature build is currently running. No scheduled sync is configured.
 
 ## Next suggested build order
@@ -68,6 +71,6 @@ Set 5 and the pending Code feature were explicitly requested. The remaining item
 ## Verification and session completion
 
 - Prior app checks passed: Studio/template/generator/export workflows; photo pixel/geometry/mask/SVG/round-trip behavior; typography/media playback and motion export; AI local workflows and all 16 fixture adapter operations; desktop/mobile layout and persistence.
-- The new runner passed `npm run check` and all six `npm test` suites using Microsoft Edge on Windows. `npm audit` reported zero vulnerabilities after upgrading Sharp. Dependencies are pinned in `package-lock.json`.
+- The runner passed `npm run check` and all nine `npm test` suites using Microsoft Edge on Windows; the affected video/audio/Code suites passed again after final validation changes. `npm audit` reported zero vulnerabilities after upgrading Sharp. Dependencies are pinned in `package-lock.json`.
 - GitHub initial import `79cfbc0b9503b86a9b3ddb9dad9b425ada008054` was fetched into a fresh clone; all 95 tracked file blobs matched the prepared source, and the bundled original history verified. The session receipt is a subsequent documentation commit.
 - Every future session must update this file and the Register, commit intended files and push GitHub. See [AGENTS.md](AGENTS.md). A push is complete only after the remote branch SHA matches the local pushed commit.
