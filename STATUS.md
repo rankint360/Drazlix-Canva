@@ -4,16 +4,19 @@ Last updated: **2026-12-03, America/Los_Angeles**. Read the append-only [Record 
 
 ## Current state
 
-**Sets 1–5 and Code are published. Set 6 is implemented and verified and awaiting publication.** Local tools are operational. Live generative AI is not configured. The developer handoff and GitHub initialization are complete. The verified import and session receipt are recorded in the Register.
+**Sets 1–6 and Code are published and verified.** Local tools are operational. Live generative AI is not configured. The developer handoff and GitHub initialization are complete. The verified import and session receipt are recorded in the Register.
 
 - Video/audio editor: https://drazlix-creative-studio.mah-malik-0485.chatgpt.site/video.html
 - Interactive builder: https://drazlix-creative-studio.mah-malik-0485.chatgpt.site/code.html
-- GitHub set-5 build: `5c104ea5d50d6532972c1c8374cc6509f13a8520`; the final session receipt is a subsequent documentation commit.
+- GitHub set-6 build: `4800188171ee9d2bbea0a0dcedbd9278f6a8ac46`; the final session receipt is a subsequent documentation commit.
+- Presentations: https://drazlix-creative-studio.mah-malik-0485.chatgpt.site/space.html
+- Documents: https://drazlix-creative-studio.mah-malik-0485.chatgpt.site/space.html?mode=document
+- Whiteboards: https://drazlix-creative-studio.mah-malik-0485.chatgpt.site/space.html?mode=whiteboard
 - Canonical GitHub: https://github.com/rankint360/Drazlix-Canva (`main`).
 - Private app: https://drazlix-creative-studio.mah-malik-0485.chatgpt.site
-- Last published application source: `cee2c5c0d24f9aea1433273a51750b561218365d`.
-- Deployment: `appgdep_6b1242f7c02081919e5376514d977674`, succeeded.
-- Version: `appgprj_6b10fa5695448191b492439fc7a8cea5~appgver_2da016535ec88191a144dea2a7957ebd`.
+- Last published application source: `1175fb6ec49045f20ddb8bfe6844f916c47d4f57`.
+- Deployment: `appgdep_6b1260d5c0b08191a7dced9c9a73429e`, succeeded.
+- Version: `appgprj_6b10fa5695448191b492439fc7a8cea5~appgver_945f1c7c4d50819199884768b3d90bf8`.
 - GitHub source is public; the Site audience remains owner-private.
 - Stack: static vanilla JS, SVG/Canvas, Web Worker, IndexedDB. Set 6 adds Service Worker caching, same-browser collaboration and an optional durable Node sync service; no managed remote backend/account system is deployed.
 
@@ -59,7 +62,7 @@ The **connection points are implemented**, but these capabilities are unavailabl
 
 ## In progress
 
-- Set 6 implementation and the twelve-suite regression are complete. The final targeted metadata-validation rerun passed; private Site/GitHub publication receipts are in progress.
+- No implementation or publication is pending. Set 6 passed all twelve regression suites and a final rerun of its three suites, and the private Site deployment succeeded.
 - No provider integration or additional feature build is currently running. No scheduled sync is configured.
 
 ## Next suggested build order
@@ -75,6 +78,6 @@ Sets 5–6 and the pending Code feature were explicitly requested. The remaining
 ## Verification and session completion
 
 - Prior app checks passed: Studio/template/generator/export workflows; photo pixel/geometry/mask/SVG/round-trip behavior; typography/media playback and motion export; AI local workflows and all 16 fixture adapter operations; desktop/mobile layout and persistence.
-- The runner passed `npm run check` and all nine `npm test` suites using Microsoft Edge on Windows; the affected video/audio/Code suites passed again after final validation changes. `npm audit` reported zero vulnerabilities after upgrading Sharp. Dependencies are pinned in `package-lock.json`.
+- `npm run check` and all twelve `npm test` suites passed using Microsoft Edge on Windows; the three visual-workspace suites passed again after final metadata validation. Real PPTX/HTML/PDF/PNG exports, presenter interactions, same-browser merges, HTTP room synchronization and offline reload/reconnect were exercised. `npm audit` reported zero vulnerabilities. Dependencies are pinned in `package-lock.json`.
 - GitHub initial import `79cfbc0b9503b86a9b3ddb9dad9b425ada008054` was fetched into a fresh clone; all 95 tracked file blobs matched the prepared source, and the bundled original history verified. The session receipt is a subsequent documentation commit.
 - Every future session must update this file and the Register, commit intended files and push GitHub. See [AGENTS.md](AGENTS.md). A push is complete only after the remote branch SHA matches the local pushed commit.
