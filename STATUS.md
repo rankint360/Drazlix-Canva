@@ -49,6 +49,10 @@ All **25 suites passed**: the original 24 passed together on the final applicati
 
 Run `npm run check` and `node tests/run.cjs`; set `DRAZLIX_BROWSER_CHANNEL=msedge` when using installed Edge. QA artifacts remain ignored. Suite mapping and findings: [REVIEW.md](REVIEW.md). Native PDF encryption/render checks from R012 remain historical evidence; this review does not claim a new live OCR/certificate qualification.
 
+## Canva comparison
+
+The 2026-12-04 source-linked comparison is in [CANVA-GAPS.md](CANVA-GAPS.md): 33 grouped gaps classified as missing, partial or needing a live connection. Newly identified gaps include data-driven Bulk Create/Autofill, synchronized brand components, custom fonts, accessibility authoring, Canva Grow-style ad operations, AI agent workflows, public SDK/API/MCP support, unified asset folders/trash and creator submissions. Existing partial editors and unconfigured services are recorded separately. This is a proposed backlog; no additional implementation is authorized merely by listing it. No application assets changed and no redeployment is needed for this documentation update.
+
 ## Remaining priorities
 
 1. Deploy the optional HTTPS services and real identity/member lifecycle; configure one approved creative provider with credentials, budget and a real image/edit round trip.
