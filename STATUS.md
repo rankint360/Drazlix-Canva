@@ -6,13 +6,13 @@ Last updated: **2026-12-04, America/Los_Angeles**. Start here, then read the app
 
 **All 12 areas have local tools and optional integration contracts; full Canva parity is not complete.** The hosted Site is owner-private; GitHub source is public. Native local workflows work without accounts. External AI, remote teams, publishing, paid stock, billing and enterprise identity require separately deployed/configured services; they are not automatically live because the UI exists.
 
-The earlier all-12 review is recorded in [REVIEW.md](REVIEW.md). The 0.13.0 local completion build has passed verification; GitHub and private Site publication receipts follow below.
+The earlier all-12 review is recorded in [REVIEW.md](REVIEW.md). The 0.13.0 local completion build passed verification and is published. GitHub build: `8fd048fb19dc45cc95be81401d936cf503bc93bd`; the final documentation receipt follows that build. No publication is pending.
 
 - Canonical source: https://github.com/rankint360/Drazlix-Canva (`main`).
 - Private app: https://drazlix-creative-studio.mah-malik-0485.chatgpt.site .
-- Last published application source: `4294943c28b43aced77598e6a18e4ee69baf0f9a`.
-- Last successful deployment: `appgdep_6b12da2e7f0081918a5e6e3d1c9ba7ac`.
-- Saved version: `appgprj_6b10fa5695448191b492439fc7a8cea5~appgver_4b0ec78a957c8191a65fcf6585756017`.
+- Last published application source: `84d35396c81ce9d98fac943ac1f79a3f325600e2`.
+- Last successful deployment: `appgdep_6b12efacd9508191a09c32abef87a758`.
+- Saved version: `appgprj_6b10fa5695448191b492439fc7a8cea5~appgver_1a67dad412888191965fcc881d56c8b3`.
 - Stack: static vanilla HTML/JS, SVG/Canvas, Web Audio, workers, IndexedDB and offline visual workspace; optional Node reference services. No managed account/backend is deployed.
 
 ## Local completion build
