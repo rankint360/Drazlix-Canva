@@ -8,3 +8,5 @@ tests/artifacts/
 *.zip
 playwright-report/
 test-results/
+
+.local-sync/

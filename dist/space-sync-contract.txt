@@ -1,0 +1,48 @@
+Drazlix visual workspace synchronization — schema 1
+
+The static Site includes same-browser collaboration and offline local drafts. It does not have a preconfigured hosted collaboration account or cloud database. A working reference HTTP service is included at scripts/collaboration-server.cjs. Connect it (or a compatible HTTPS service) in Workspace > Collaborate. It is independent of AI-provider endpoints.
+
+REFERENCE SERVICE
+Node.js 22+, built-in modules only. npm run sync:serve starts the server on 127.0.0.1:8787. Set DRAZLIX_SYNC_TOKEN to a random secret of at least 16 characters first. Optional configuration:
+DRAZLIX_SYNC_PORT: default 8787.
+DRAZLIX_SYNC_DIR: default .local-sync (ignored by Git).
+DRAZLIX_SYNC_ORIGINS: comma-separated allowed browser origins; default http://127.0.0.1:8080,http://localhost:8080.
+
+Rooms persist as atomically replaced JSON files. The reference service binds to loopback. To use it from the hosted Site or other devices, deploy it behind your HTTPS proxy, configure the exact Site origin, protect the token/storage, and enter that service URL in the app. No public service is created by this build. This is a shared-service-token implementation for trusted collaborators, not an account system with per-room/per-user roles. The token grants access to service rooms. Production user/role management, operational backups, shared form collection and end-to-end encryption are not implemented.
+
+AUTHORIZATION / CORS
+Requests omit browser ambient credentials and send Authorization: Bearer <service-token>. Tokens and remote connection state remain in page memory; they are not exported or saved in IndexedDB/localStorage. Re-enter the token after reloading. Room links include endpoint and room name only. API permits only configured Origins, rejects missing/incorrect tokens, and supports preflight headers Authorization, Content-Type, If-Match, If-None-Match. No token or document body is logged. Room names contain 1–80 letters/numbers/hyphens/underscores and are normalized to lowercase.
+
+GET <base>/rooms/<room>
+Response: {"revision":1,"document":{...validated drazlix-space-1 document...},"updated":"ISO timestamp"}
+A new room returns revision 0 and document null.
+ETag: "1"
+If-None-Match: "1" may return 304 when unchanged. Responses are Cache-Control: no-store. They are never placed in the offline app cache.
+
+PUT <base>/rooms/<room>
+Content-Type: application/json
+If-Match: "1"
+Body: {"baseRevision":1,"document":{...}}
+Success: revision 2, saved document and updated timestamp. The revision and If-Match must both match current state. Concurrent writes to a room are serialized; disk replacement completes before success. The server validates the document with the same engine as the browser. Request limit is 80 MB; encoded project media is limited to 64 MB by the schema.
+409: {"revision":current,"document":currentDocument,"updated":"...","error":"Revision conflict."}
+Other errors: 401 unauthorized, 403 origin denied, 404 unknown route, 405 wrong method, 422 invalid data.
+
+POST <base>/rooms/<room>/presence
+Body: {"id":"UUID","name":"Editor","pageId":"page UUID","cursor":{"x":100,"y":200}}
+Response: {"peers":[{"id":"UUID","name":"Editor","pageId":"UUID","cursor":{},"lastSeen":milliseconds}]}
+Display names <=80 chars; cursor coordinates are bounded; max 64 active peers; entries expire after 12 seconds. Presence remains in memory, not in saved room files.
+
+CLIENT BEHAVIOR
+- Always save project drafts locally. Same-origin tabs exchange validated edits and presence through BroadcastChannel.
+- Remote rooms poll about every 1.5 seconds and debounce writes. Tokens are session-only. Pending room edits, the last server baseline and revision are saved in IndexedDB outbox records; the token is not.
+- Offline editing remains available after the workspace app has been loaded/cached once. If a connection survives in the page, queued edits retry on connectivity return. After a reload, reopen/join the room and enter the token to resume the saved queue.
+- Three-way merging preserves non-overlapping fields and independently inserted elements. Same-field or structural conflicts are retained as separate local project copies before adopting the room's accepted revision. Same-browser tie resolution is deterministic, and the losing content is copied. This is revision-based collaboration, not character-level CRDT/OT text editing.
+- Undo applies an inverse merge of the user's own change, preserving unrelated colleague edits; newer overlapping edits block that Undo instead of silently overwriting them.
+- Offline cache covers the new visual workspace/presenter and their local export libraries, not every older suite page. User media is embedded in projects. Authenticated room traffic, tokens, and project contents are not put in the Service Worker cache.
+
+DOCUMENT SCHEMA
+Export an editable project JSON for a concrete example. Root schema: drazlix-space-1; UUID ids; modes presentation/document/whiteboard; width/height; pages; assets. Pages contain title/background/transition/notes/manual caption/typed blocks. Supported blocks: text, shape, sticky, section, image, video, audio, chart, table, draw, connector, interactive, form, model.
+The engine rejects duplicate/unsafe ids and prototype keys; bounds dimensions/counts/content/media; verifies connector references; and validates Code specifications. No arbitrary imported HTML/scripts or remote asset URLs are executed. Interactive experiences and local forms render using app-owned data-to-HTML functions inside restricted iframes.
+
+LIMITS
+40 pages; 200 blocks/page; 30 media sources; 64 MB encoded media; source upload <=25 MB, dimensions <=8192 px; JSON import <=80 MB; canvas 300–8000 px; forms 12 fields; Code specifications retain their existing limits. The practical cap also depends on browser memory and storage quota. Use editable exports as backups.

@@ -26,6 +26,14 @@ The owner explicitly requested: “Push each build and updates to this repo afte
 - Run `npm run check` and the browser suites affected by a code change. `npm test` runs all current suites with a local server. Documentation-only changes need link/path and diff checks, not an unnecessary full browser rerun.
 - Keep test output in `tests/artifacts/` (ignored). Add reusable tests when meaningful; do not commit user media or environment-specific credentials.
 
+## Visual workspace and synchronization
+
+- `drazlix-space-1` documents are separate from older Studio/video schemas. Preserve typed blocks, notes, chart data, reusable blocks, local project ids, and offline outbox baselines/revisions.
+- `space-sw.js` caches static workspace/presenter assets only. Never cache authenticated room requests, tokens or user project data there. Retain offline reload and queue-recovery tests when changing these files.
+- Remote collaboration is optional and not preconfigured on the hosted Site. `scripts/collaboration-server.cjs` is the reference service; `.local-sync` contains user room data and must remain ignored. Tokens come from the environment/page session, never source or exported links.
+- Conflicts must preserve a recoverable copy. Do not replace the merge/outbox logic with silent last-writer overwrites. This is revision-based collaboration, not a character-level CRDT.
+- Standalone HTML omits speaker notes by default; keep inclusion explicit. PPTX/editable project exports contain notes. Forms/polls are local viewer-session interactions unless a collection backend is separately implemented.
+
 ## Hosting
 
 - GitHub is the canonical source handoff. Sites maintains a separate publication source and deployment workflow. Preserve both histories; do not replace one with an unrelated repository.
