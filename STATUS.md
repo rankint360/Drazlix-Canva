@@ -4,7 +4,7 @@ Last updated: **2026-12-03, America/Los_Angeles**. Read the append-only [Record 
 
 ## Current state
 
-**Four feature sets are implemented and published on the existing private Site.** Local tools are operational. Live generative AI is not configured. The developer handoff and GitHub initialization are complete. The verified import and session receipt are recorded in the Register.
+**Feature sets 1–4 are published. Set 5 and the pending Code item are implemented and verified; publication is in progress.** Local tools are operational. Live generative AI is not configured. The developer handoff and GitHub initialization are complete. The verified import and session receipt are recorded in the Register.
 
 - Canonical GitHub: https://github.com/rankint360/Drazlix-Canva (`main`).
 - Private app: https://drazlix-creative-studio.mah-malik-0485.chatgpt.site
@@ -30,8 +30,13 @@ Last updated: **2026-12-03, America/Los_Angeles**. Read the append-only [Record 
 | Set 4: branding | Saved brand kits, vector/text Brandify, image/design palette extraction, reference style match, decorative accents | Raster media pixels remain unchanged; local palette match is not neural style transfer |
 | Set 4: presentations | Editable literal-data bar charts, downloadable interactive HTML quizzes/scoring, per-page speaker notes and local outlines | Rich activity formats and advanced presentation export are not built |
 | Set 4: service integration | 16-operation creative adapter, discovery, reference upload, validated preview/apply/download, session token, cancellation/timeout | Fixture-tested only; no live model, API account, billing or hosted adapter configured |
+| Set 5: video | Sequential clip timeline; trim/split/delete/reorder/duplicate, crop/rotation/mirror/resize, speed, filters, keying, transitions, motion paths, titles/text watermarks | Ten-minute source/project limits; sequential composition, no full multitrack video compositor |
+| Set 5: audio/recording | Source/track audio mixing, WAV extraction, local EQ/compression/voice effects, center reduction, onset-based Beat Sync; mic/camera/screen capture | Simple signal processing; browser permissions/codec support; recording capped at 60 seconds |
+| Set 5: captions/exports | Editable timed captions, SRT/VTT, burned-in text, WebM, runtime-supported native MP4, GIF, WAV, PNG, project JSON/drafts | Real-time video export ≤120s/1280px; GIF ≤6s/480px/10fps; other formats require service |
+| Set 5: AI connections | 14 video/audio operation entry points with typed results, preview/apply, discovery, cancellation and session tokens | No live provider configured; all generation/transcription/translation/dubbing fixtures only |
+| Pending set-4 Code | Calculator, quiz, flashcards, poll, timer and checklist recipes; editable JSON; sandboxed preview; standalone HTML; connected code operation | Six validated experience types, no arbitrary generated script execution or shared poll backend |
 
-Detailed limits and rights: [photo notes](dist/PHOTO-README.txt), [creative notes](CREATIVE-TOOLS.md), [AI notes](AI-TOOLS.md).
+Detailed limits and rights: [photo notes](dist/PHOTO-README.txt), [creative notes](CREATIVE-TOOLS.md), [AI notes](AI-TOOLS.md), [video/Code notes](VIDEO-TOOLS.md).
 
 ## Requires connection / not yet delivered as live AI
 
@@ -41,21 +46,23 @@ Detailed limits and rights: [photo notes](dist/PHOTO-README.txt), [creative note
 - Brand extraction from a website URL or PDF; deeper style transfer; natural-language AI chart/activity/note generation.
 - Photo model-based replacement, fill/expansion, restoration/unblur, text removal, anime/headshot/face editing, semantic background removal and model upscaling.
 
+- Set 5 transcription/translation/dubbing, AI voiceovers, semantic video processing, neural vocal isolation/voice changing, generated reels/scripts/repurposing, and open-ended Code content also require a provider.
+
 The **connection points are implemented**, but these capabilities are unavailable until a compatible service is connected. Contracts: [creative](dist/ai-service-contract.txt) and [photo](dist/photo-ai-contract.txt). 3D outputs download as GLB, with an optional 2D poster; a 3D editor/viewer is not implemented.
 
 ## In progress
 
-- No implementation work is currently in progress. Documentation, the portable QA runner and initial GitHub synchronization are complete.
+- Set 5 and Code: implementation is complete; all nine regression suites passed; private Site deployment and GitHub receipts are in progress.
 - No provider integration or additional feature build is currently running. No scheduled sync is configured.
 
 ## Next suggested build order
 
-These are recommendations for the next developer, not claims of completed work or a user-approved fifth feature set.
+Set 5 and the pending Code feature were explicitly requested. The remaining items below are recommendations, not claims of completed work.
 
 1. **Connect one real creative provider through a server adapter.** Choose provider/model, deployment, credentials and budget with the owner. Implement the documented creative/photo contracts; include access control, quotas, CORS, bounded assets, cancellation and URL/PDF SSRF defenses. Validate a real image and a real editing round trip before marking live AI complete.
 2. **Add long-running generation jobs and durable generated assets** if video/3D providers need more than the current three-minute request window. Keep keys server-side and record model/version/cost/rights metadata.
 3. **Improve adaptive layouts and complex extraction** beyond proportional resize and flat-color separation. Preserve editable schema and existing exports; add checks against real, authorized input images.
-4. **Decide the next product feature set with the owner.** Cloud projects, accounts, collaboration, expanded media licensing, presentation/video timelines and a 3D viewer are possible extensions, not existing features.
+4. **Decide the next product feature set with the owner.** Cloud projects, accounts, collaboration, expanded media licensing, advanced multitrack video editing and a 3D viewer are possible extensions, not existing features.
 5. **Resolve naming and production hardening deliberately.** Confirm `Drazlix` versus `Dazlix`, then migrate names safely. Audit accessibility, malformed imports and export performance; retain the dependency lockfile and add CI for future updates.
 
 ## Verification and session completion

@@ -1,0 +1,49 @@
+Drazlix video / audio / Code service contract — schema 1
+
+A static browser editor is supplied. No generative model, provider key or external media-processing account is bundled. Connect your server in Video > AI tools, or Code > Connect an AI service. Connections and optional access tokens remain in page memory. GET advertises capabilities; POST requests work. The existing creative and photo adapters are separate contracts.
+
+GET /video
+Optional Authorization: Bearer <session-access-token>
+Response:
+{"name":"My video service","operations":["transcribe","translate","dub","tts","remove-background","enhance-video","enhance-voice","isolate-vocals","voice-change","convert","image-video","reel","script","repurpose","code"]}
+Advertise only implemented operations. Use HTTPS, or localhost for development. CORS must permit the Site origin. Browser requests omit ambient credentials. Keys belong on your server, not in this token field or repository.
+
+POST /video
+Content-Type: application/json
+Optional Authorization as above.
+Video request:
+{"schema":1,"operation":"transcribe","prompt":"Create concise English captions","language":"English","reference":{"name":"clip.webm","kind":"video","dataURL":"data:video/webm;base64,...","duration":30},"captions":[],"range":{"start":0,"end":30}}
+Reference is optional; user explicitly chooses a source before sending. The range is in source seconds. Captions use project timeline seconds. Respect the requested range, and map any generated captions to the intended project timeline. Do not return unbounded external URLs or scripts.
+Code request:
+{"schema":1,"operation":"code","prompt":"A budgeting calculator","specification":{...current validated experience...}}
+
+Typed responses, JSON only:
+- transcribe/translate: {"captions":[{"start":0,"end":1.5,"text":"Hello"}]}. Up to 1000 entries, text <=1000 chars, nonnegative start and end<=600, end>start. The browser previews and explicitly replaces captions only when the user applies.
+- dub: {"audioDataURL":"data:audio/wav;base64,..."} or {"videoDataURL":"data:video/mp4;base64,..."}.
+- tts/enhance-voice/isolate-vocals/voice-change: audioDataURL. User must have appropriate rights/consent for provided source voices; no voice-cloning engine is bundled.
+- remove-background/enhance-video/image-video: videoDataURL. Image-to-video requires a still-image source in the UI.
+- convert: audioDataURL or videoDataURL.
+- reel: videoDataURL or segments.
+- script: {"text":"Hook...\nScene..."}, max 30,000 chars. Displayed as literal text; not evaluated.
+- repurpose: {"segments":[{"start":5,"end":15,"title":"A short highlight"}]} or videoDataURL. Up to 20 nonempty source ranges, each within the chosen source duration. Applying appends editable trimmed clips; it does not silently replace the project.
+- code: {"experience":{...specification below...}}. The service creates content in a safe supported specification, not arbitrary executable HTML/JS.
+
+Media responses must embed data URLs. Allowed video: MP4 or WebM. Allowed audio: WAV/x-wav, MPEG/MP3, OGG, MP4, WebM. Max 25 MB raw media; browser decoding, source duration (10 minutes) and dimensions (8192 px) are checked on import. Results are previewed before explicit addition/download. Reference/project/response validation errors are visible. Serialized JSON results <=50 MB. Requests time out after 180 seconds and can be cancelled; no remote job polling or persistent queue is implemented. Long-running providers need a suitable server adapter or a future job protocol.
+
+Interactive experience specification:
+Common:
+{"schema":"drazlix-experience-1","type":"calculator","title":"Estimate","description":"Adjust the inputs.","color":"#6236e8",...}
+- title <=160 chars, description <=1000, color a six-digit hex code, JSON <=100 KB.
+- calculator: operation sum/product/average/percentage; fields [{label:string<=80,value:finite number abs<=1e9}], 2–8 fields. Percentage calculates first*second/100.
+- quiz: questions [{question:string<=500,options:[2–6 strings<=300],answer:zero-based integer}], 1–20 questions.
+- flashcards: cards [{front:string<=500,back:string<=1000}], 1–40 cards.
+- poll: options [2–8 strings<=160]. Poll votes are local demonstration state only, not shared collection.
+- timer: seconds integer 1–86400.
+- checklist: items [1–50 strings<=300].
+Extra arbitrary code is not executed. The browser validates this data and creates its own self-contained HTML runtime in an iframe sandbox with allow-scripts only. Text is inserted with textContent; JSON embedded in HTML escapes less-than characters. No eval, arbitrary formulas, remote scripts or arbitrary HTML are accepted. Expand the specification intentionally for additional experience types. Exported activities are standalone HTML; local recipe generation chooses among six built-in types and needs user customization for specialized content.
+
+Programmatic adapter:
+window.DrazlixVideoService.register({name:'My adapter',operations:['transcribe','code'],async generate(request,signal){return ...}});
+window.DrazlixVideoService.disconnect();
+
+Server responsibilities include authentication, request limits, model billing/quotas, consent/rights checks, provider moderation, bounded media decoding and generated asset sizes, cancellation where supported, and restrictive CORS. The app does not select a provider, set a budget, assert model availability, or store model keys. No arbitrary third-party app integration is installed by this implementation.

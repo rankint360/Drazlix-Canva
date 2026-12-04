@@ -1,0 +1,2 @@
+'use strict';
+(()=>{const rail=document.querySelector('.tool-rail'),before=rail.querySelector('[data-panel="uploads"]');for(const [label,icon,url] of [['Video editor','video','video.html'],['Drazlix Code','sparkles','code.html']]){const b=document.createElement('button');b.innerHTML=`<svg aria-hidden="true"><use href="assets/icons.svg#${icon}"/></svg><span>${label}</span>`;b.onclick=()=>location.href=url;rail.insertBefore(b,before)}})();

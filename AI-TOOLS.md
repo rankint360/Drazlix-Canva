@@ -28,3 +28,8 @@ Browser tests passed for local design preview/application, image color separatio
 Local run: python -m http.server 8080 --directory dist
 Open http://localhost:8080/studio.html?ai=design
 Designs, references, brand kits and saved drafts remain browser-local. Export editable JSON for backup. The source bundle includes all prior tools, original assets, media credits, and vendor license notices.
+
+
+## Pending Code item — added in feature set 5
+
+The interactive builder is now available at `/code.html`: six local experience types, editable specifications, sandboxed working previews, HTML/JSON export and a provider-connected Code operation. See `VIDEO-TOOLS.md` for its scope, tests and limits. It does not execute unrestricted generated scripts.
