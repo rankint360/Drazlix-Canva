@@ -25,3 +25,8 @@ Connected adapter contract: [dist/words-service-contract.txt](dist/words-service
 ## Remains
 
 Connect and qualify a real server/model for writing, grammar, multilingual translation, media extraction, insights and formulas. Reconstructed translated PDF/image/video output, OCR layout/timing metadata, managed cloud projects, spreadsheet collaboration, XLSX/multisheet support and advanced analysis remain unbuilt. Original provider-dependent features from sets 2–5 also remain unconfigured. No background synchronization is scheduled.
+
+
+## 2026-12-04 — 0.14.0 follow-up
+
+The earlier CSV-only/200×26 bounds above describe the initial build. Current local workbooks support up to 32 sheets, 10,000 rows × 100 columns per sheet, 200,000 stored cells per workbook, paged rendering, cross-sheet/lazy formulas, workbook management, basic style/date XLSX round trips, TSV paste and grouped pivot summaries. Shared response refresh is paged at 1,000 responses. Supported limits and remaining compatibility work are in [LOCAL-ENGINEERING.md](LOCAL-ENGINEERING.md).

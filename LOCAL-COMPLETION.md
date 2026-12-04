@@ -1,6 +1,6 @@
 # Local completion work
 
-This build completes concrete local workflows that were previously missing or represented only by limited editors. Run `npm start` and open `http://127.0.0.1:8080/hub.html`. The included service needs no third-party API or environment configuration for local use. Create the first owner and sign in; use separate browser contexts for independent participants.
+Historical 0.13.0 baseline: this build completes concrete local workflows that were previously missing or represented only by limited editors. Run `npm start` and open `http://127.0.0.1:8080/hub.html`. The included service needs no third-party API or environment configuration for local use. Create the first owner and sign in; use separate browser contexts for independent participants.
 
 The hosted static Site includes the new browser editors, importers and recording UI. Shared-account/forms/audience features require running the bundled Node service. This is a local service requirement, not a paid external API dependency. Cross-device/public access additionally needs a suitable HTTPS host.
 
@@ -48,3 +48,8 @@ Lossless Office/Illustrator/Photoshop compatibility, legacy PostScript AI interp
 `tests/local-workflows-qa.cjs` covers real XLSX round trips, response collection→Sheets, conditional rules/filters, PPTX objects/notes, PSD layers, PDF-compatible AI text, actual DeviceCMYK streams, overlapping video pixels, microphone recording metadata and two-context audience voting/moderated Q&A. `tests/local-service-qa.cjs` covers credentials/cookies, CSRF, roles, private/shared records, revision conflicts, policies, suspension, validation and durable restart. Both are included with the earlier 25 suites in the default 27-suite runner. Final results and publication receipts belong in Record Register and STATUS.
 
 PSD parsing uses pinned `ag-psd` 34.2.3's upstream browser bundle, with its MIT notice and bundled dependency licenses preserved in `dist/vendor/`. OOXML parsing uses the existing JSZip dependency. There is no runtime CDN dependency or new external API call.
+
+
+## Subsequent 0.14.0 engineering
+
+Spreadsheet limits and functionality, accessibility and managed cross-editor controls have advanced beyond this baseline. Consult [LOCAL-ENGINEERING.md](LOCAL-ENGINEERING.md) and current STATUS before using the earlier bounds or control descriptions above.

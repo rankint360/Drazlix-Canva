@@ -94,3 +94,11 @@ The owner explicitly requested: “Push each build and updates to this repo afte
 - Common policies protect server-held records, not independently downloaded/local copies. Older remote services retain separate authorization; do not claim unified enterprise identity or SSO/SCIM. Never cache /local requests in the service worker.
 - Preserve editable import warnings and bounds. PDF-compatible AI is approximate PDF reconstruction; legacy PostScript AI is unsupported. DeviceCMYK export is flattened generic conversion, not ICC press qualification.
 - Run local-workflows-qa and local-service-qa for these changes; retain offline synchronization checks after service-worker changes. Vendor PSD from pinned ag-psd and preserve dependency license notices.
+
+
+## Expanded workbook, accessibility and managed-project rules
+
+- The safe spreadsheet parser must retain bounded/lazy evaluation, cross-sheet cycle handling and reference errors. Keep A–CV addressing, 10,000-row/32-sheet/200,000-cell/20 MB bounds and the paged grid; do not render a whole large workbook into the DOM. Preserve per-sheet formatting/views/pivot definitions and test XLSX round trips.
+- Space language and a11y metadata are user content. Validate and preserve them through copies, persistence, HTML/SVG and editable export. Do not describe raster or untagged PDF output as accessible semantic export, or the contrast checker as WCAG certification.
+- Managed common projects use server-owned permissions, assigned editors and revisions. Never restore historical ACLs along with content or silently overwrite stale versions. Authorization/policy failure must block managed pages and retain the prior local draft backup; native local/downloaded copies remain independent.
+- Run engineering-qa plus affected native/server suites for these flows. Member suspension/role/password changes revoke sessions. Keep old remote services separate until their identity/ACL/quota integration is actually implemented and tested.

@@ -80,3 +80,6 @@ No application behavior was changed for this comparison. The 25-suite applicatio
 ## 2026-12-04 implementation follow-up
 
 This file is the research baseline. The subsequent 0.13.0 build adds durable local shared Forms/results-to-Sheets, XLSX sheets/filters/conditional highlights/local refresh, overlapping video tracks, talking recording/audience sessions, supported editable PPTX/PSD/PDF-compatible AI imports, generic flattened DeviceCMYK PDF, common local accounts/projects and local multipage publication/counts. See [LOCAL-COMPLETION.md](LOCAL-COMPLETION.md) and [STATUS.md](STATUS.md) for current supported limits. These updates do not imply lossless imports, cloud hosting, live AI, external delivery or enterprise identity are complete.
+
+
+The 0.14.0 local engineering follow-up adds larger paged workbooks, safe cross-sheet formulas, basic style/date XLSX round trips, pivot summaries, Space accessibility authoring/semantics and managed common-project ACL/revision/history/session enforcement across nine editors. See [LOCAL-ENGINEERING.md](LOCAL-ENGINEERING.md). This does not close all Excel/accessibility/legacy-service convergence or interoperability gaps.
