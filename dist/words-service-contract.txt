@@ -1,0 +1,29 @@
+Drazlix writing/data service — schema 1
+
+GET <endpoint> -> {"name":"Your writing service","operations":["draft","summarize","rewrite","paraphrase","proofread","caption","hashtag","description","username","script","translate","extract","insights","formula"]}
+Advertise only operations the service actually supports. POST uses the same endpoint.
+
+Access: HTTPS, or loopback HTTP for development. Requests use credentials:omit and optional Authorization: Bearer <session token>. Configure exact allowed Origin, GET/POST/OPTIONS and Authorization/Content-Type. Keep model API keys server-side. The browser keeps connection credentials in memory, not drafts, exports, URLs or localStorage. Implement authorization, quotas, bounded media decoding, provider timeouts, cancellation and logging without secret/user-file exposure. No provider is preconfigured.
+
+Common POST: {"schema":1,"operation":"...",...payload}
+Writing payload: {"text":"draft (max100000 chars)","prompt":"topic/instructions (max4000)","tone":"voice"}
+Writing output: {"text":"plain text (1..100000 chars)"}
+Includes draft/summarize/rewrite/paraphrase/proofread/caption/hashtag/description/username/script.
+Never return HTML or executable code; results are previewed in a text area.
+
+Translation payload: {"targetLanguage":"es","segments":[{"id":"segment-0","text":"source"}]}
+Translation output: {"segments":[{"id":"segment-0","text":"translated text"}]}
+Return every source id exactly once, no missing/extra/duplicate ids. Up to1000 segments, up to10000 chars/segment. Do not invent source layout or translate hidden speaker notes. Browser applies only text to captured paths in the imported source and preserves assets/geometry/timings. Reload drops original source provenance; persisted segments can still export as text.
+
+Extraction payload: {"file":{"name":"source.pdf","mime":"application/pdf","data":"data:application/pdf;base64,..."}}
+Allowed browser media: PDF, PNG/JPEG/WebP, MP4/WebM, <=10MB source. Extraction output: {"segments":[{"id":"page-1","text":"extracted text"}]}. IDs must be unique; text limits match translation. Validate real file signatures/content server-side; MIME/name alone are untrusted. Output is reviewable text only, without geometry/timing metadata; no rebuilt PDF/image/video is returned/applied. The user explicitly chooses Extract before upload. Extraction text is reviewed before using as translation source.
+
+Insights payload: {"prompt":"question","rows":[["headers"],["label",42]]}
+Evaluated grid up to200x26, includes user text and formula error strings. Output: {"text":"advisory analysis"}. No arbitrary SQL/Python/JavaScript execution. Treat all cell data as untrusted input, not instructions. Explain uncertainty and use correct calculations. Browser previews the result; no data is overwritten.
+
+Formula payload: {"prompt":"sum revenue","cell":"D7","headers":["Month","Revenue","Costs"]}
+Output: {"text":"=SUM(B2:B5)"}. Only one formula, no code fences. Grammar: A1..Z200; numeric literals; + - * / ^ and parentheses; SUM/AVERAGE/MIN/MAX/COUNT with scalar/range args; ROUND(value,places), ABS(value). Ranges only as function arguments. No cross-sheet refs, $, strings, IF/comparisons, external refs, macros or network functions. Browser evaluates against a copy and rejects errors before applying. Headers/address are sent, not the whole grid.
+
+Client request body max14MB; streamed response max2MB; request timeout180s, discovery15s. Result text must be bounded and nonempty. HTTP failures, invalid JSON/typed results, unsupported operations, cancellation/timeouts and source edits during generation are shown as errors. Even an adapter ignoring AbortSignal cannot apply a cancelled result. Preview is explicit; no provider scripts, remote URLs, markup or formulas outside the local grammar are executed.
+
+Testing: local fixtures cover all operations and protocol; no actual multilingual/model quality or file extraction engine is bundled. Configure and qualify your actual service before calling these live AI tools.

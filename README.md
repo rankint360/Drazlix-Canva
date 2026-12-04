@@ -6,7 +6,7 @@ A static, browser-local graphic design suite with photo editing, typography, mot
 
 - Canonical source: https://github.com/rankint360/Drazlix-Canva
 - Existing private Site: https://drazlix-creative-studio.mah-malik-0485.chatgpt.site
-- Studio: `/studio.html`; photo editor: `/photo.html`; typography: `/studio.html?creative=type`; AI workspace: `/studio.html?ai=design`; video/audio: `/video.html`; interactive experiences: `/code.html`; slides/docs/boards: `/space.html`.
+- Studio: `/studio.html`; photo editor: `/photo.html`; typography: `/studio.html?creative=type`; AI workspace: `/studio.html?ai=design`; video/audio: `/video.html`; interactive experiences: `/code.html`; slides/docs/boards: `/space.html`; writing/translation/sheets: `/words.html`.
 - GitHub source visibility is public. The existing hosted Site remains owner-private; these are separate access policies.
 
 ## Run locally
@@ -28,7 +28,7 @@ npm run check
 npm test
 ```
 
-Run an affected subset with `npm test -- video-qa.cjs video-service-qa.cjs code-qa.cjs`. The tests start their own local server on port 8080; stop an existing preview first. To use an installed Microsoft Edge instead of downloaded Chromium, set `DRAZLIX_BROWSER_CHANNEL=msedge`. The twelve suites use Playwright, Sharp and jsQR only as development dependencies. Test media and screenshots go to ignored `tests/artifacts/`. Model integration tests use fixtures, not paid services. Dependency versions are declared in `package.json` and pinned by `package-lock.json`; use `npm ci` for reproducible installs.
+Run an affected subset with `npm test -- video-qa.cjs video-service-qa.cjs code-qa.cjs`. The tests start their own local server on port 8080; stop an existing preview first. To use an installed Microsoft Edge instead of downloaded Chromium, set `DRAZLIX_BROWSER_CHANNEL=msedge`. The fourteen suites use Playwright, Sharp and jsQR only as development dependencies. Test media and screenshots go to ignored `tests/artifacts/`. Model integration tests use fixtures, not paid services. Dependency versions are declared in `package.json` and pinned by `package-lock.json`; use `npm ci` for reproducible installs.
 
 ## What is included
 
@@ -41,6 +41,7 @@ Run an affected subset with `npm test -- video-qa.cjs video-service-qa.cjs code-
 | 4 | AI workspace, local design recipes and transformations, charts, quizzes, notes, 16-operation generation adapter | [AI tools](AI-TOOLS.md) |
 | 5 + pending Code item | Video/audio timeline editing, effects, recording, captions, exports, video service adapter and six interactive experience types | [Video and Code tools](VIDEO-TOOLS.md) |
 | 6 | Presentations/templates/transitions/presenter/notes, visual documents, reusable blocks, whiteboards, mixed interactive content, offline drafts, optional revision-based collaboration and PPTX/PDF/HTML exports | [Visual workspace](SPACE-TOOLS.md) |
+| 7 | Writing revisions/local recipes, connected drafting/translation/extraction/insights/formulas, CSV sheets, formula engine, statistics and chart exports | [Writing/data workspace](WRITING-DATA-TOOLS.md) |
 
 Generative image/video/audio/3D and semantic AI editing **require a connected service**. The app does not include or silently simulate a live model. The video/Code operations use their own [service contract](dist/video-service-contract.txt). See [creative service contract](dist/ai-service-contract.txt) and [photo service contract](dist/photo-ai-contract.txt).
 
@@ -58,6 +59,7 @@ Generative image/video/audio/3D and semantic AI editing **require a connected se
 | `dist/video*.js`, `video.html`, `video.css` | Sequential timeline, Canvas rendering, Web Audio mix, recording, captions, export and service adapter |
 | `dist/code*.js`, `code.html`, `code.css` | Safe interactive specification, recipe/AI builder, sandboxed preview and HTML export |
 | `dist/space*.js`, `space.html`, `space.css`, `present.*` | Visual workspace, templates, exports, presenter/audience view, storage, offline cache and sync client |
+| `dist/words*.js`, `words.html`, `words.css` | Writing/translation UI, bounded formula/CSV/chart engine, IndexedDB draft and session-only writing service adapter |
 | `scripts/collaboration-server.cjs` | Optional authenticated, durable local/HTTPS-compatible room synchronization service |
 | `dist/assets/`, `dist/vendor/` | Branding, original media, credited stock samples and licensed libraries |
 | `scripts/`, `tests/` | Static preview, syntax checks and browser regression suites |

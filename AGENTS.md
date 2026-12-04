@@ -41,3 +41,10 @@ The owner explicitly requested: “Push each build and updates to this repo afte
 - Current Site is owner-private. Public GitHub source does not authorize public hosting.
 - Publish hosted app changes through the Sites workflow when authorized by the task and skill, then record the exact source SHA, deployment/version identifiers and URL. Documentation-only GitHub work does not require redeploying unchanged app assets.
 - Never persist or expose source-write credentials. If temporary remotes are removed by a publishing helper, re-add the token-free GitHub remote and verify it before session-end push.
+
+## Writing and data workspace
+
+- Keep local recipes distinct from live model generation. `words-service.js` stores credentials in memory only; do not persist tokens or media originals in `drazlix-words`.
+- The bounded formula parser must never use eval, Function, network functions or executable provider code. Preserve cycle/reference/error handling and CSV export escaping. Raw formula CSV is explicitly requested separately.
+- Translation applies validated text segments to captured source paths. Preserve geometry/assets/timings and exact ids; do not claim image/PDF/video reconstruction when returning extracted/translated text. Original source provenance is session-only; reimport is required after reload for structured export.
+- Retain preview/apply, cancellation and stale-result protection; run both words suites after modifying these workflows.
