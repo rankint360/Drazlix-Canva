@@ -52,3 +52,7 @@ Import a JSON file under 10 KB with `{schema:"drazlix-app-1",id:"ext-example",na
 - [YouTube privacy-enhanced embedding](https://support.google.com/youtube/answer/171780)
 - [OpenAI deprecations](https://developers.openai.com/api/docs/deprecations)
 - [Vertex Imagen API](https://cloud.google.com/vertex-ai/generative-ai/docs/model-reference/imagen-api)
+
+## Review fixes (0.12.1)
+
+Gateway connection attempts are isolated by epoch; errors appear inside the dialog and tokens clear after failure. Unchanged failed/uncertain actions reuse their request ID when retried. To deliberately request another operation, use Start a new request, reconcile any uncertain provider receipt/cost first, then confirm consent again. Concurrent workflow requests are blocked; extension outputs must match their manifest type. YouTube remains consented embedding only, without a metadata API.

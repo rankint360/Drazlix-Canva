@@ -28,7 +28,7 @@ npm run check
 npm test
 ```
 
-Run an affected subset with `npm test -- video-qa.cjs video-service-qa.cjs code-qa.cjs`. The tests start their own local server on port 8080; stop an existing preview first. To use an installed Microsoft Edge instead of downloaded Chromium, set `DRAZLIX_BROWSER_CHANNEL=msedge`. The twenty suites use Playwright, Sharp and jsQR only as development dependencies. Test media and screenshots go to ignored `tests/artifacts/`. Model integration tests use fixtures, not paid services. Dependency versions are declared in `package.json` and pinned by `package-lock.json`; use `npm ci` for reproducible installs.
+Run an affected subset with `npm test -- video-qa.cjs video-service-qa.cjs code-qa.cjs`. The tests start their own local server on port 8080; stop an existing preview first. To use an installed Microsoft Edge instead of downloaded Chromium, set `DRAZLIX_BROWSER_CHANNEL=msedge`. The twenty-five suites use Playwright, Sharp and jsQR only as development dependencies. Test media and screenshots go to ignored `tests/artifacts/`. Model integration tests use fixtures, not paid services. Dependency versions are declared in `package.json` and pinned by `package-lock.json`; use `npm ci` for reproducible installs.
 
 ## What is included
 
@@ -39,12 +39,14 @@ Run an affected subset with `npm test -- video-qa.cjs video-service-qa.cjs code-
 | 2 | Local photo geometry, adjustments, filters, masks, backgrounds, overlays, SVG tools and Studio round trip | [Photo notes](dist/PHOTO-README.txt) |
 | 3 | Curved/warped/3D text, text motion, grids, 66 vector assets, 17 starter media assets, Lottie and WebM export | [Creative tools](CREATIVE-TOOLS.md) |
 | 4 | AI workspace, local design recipes and transformations, charts, quizzes, notes, 16-operation generation adapter | [AI tools](AI-TOOLS.md) |
-| 5 + pending Code item | Video/audio timeline editing, effects, recording, captions, exports, video service adapter and six interactive experience types | [Video and Code tools](VIDEO-TOOLS.md) |
+| 5 + completed Code item | Video/audio timeline editing, effects, recording, captions, exports, video service adapter and six interactive experience types | [Video and Code tools](VIDEO-TOOLS.md) |
 | 6 | Presentations/templates/transitions/presenter/notes, visual documents, reusable blocks, whiteboards, mixed interactive content, offline drafts, optional revision-based collaboration and PPTX/PDF/HTML exports | [Visual workspace](SPACE-TOOLS.md) |
 | 7 | Writing revisions/local recipes, connected drafting/translation/extraction/insights/formulas, CSV sheets, formula engine, statistics and chart exports | [Writing/data workspace](WRITING-DATA-TOOLS.md) |
 | 8 | Brand kits/assets/guidelines, controlled reusable templates/designs, assigned reviews, release checks, optional authenticated central team service and brand-design AI adapter | [Brand Studio](BRAND-TOOLS.md) |
 | 9 | Live team canvas/cursors, project permissions, comments/mentions/tasks, templates/history, content planner, website/email exports, repurposing/print proofs and optional publishing providers | [Collaboration & publishing](COLLABORATION-PUBLISHING.md) |
 | 10 | PDF organization/overlays/signature marks, qpdf compression/AES-256 protection, PDF/design/image/document/PPTX and native video conversion, typed specialist adapters | [File utilities](FILE-UTILITIES.md) |
+| 11 | App discovery/installation, local creative apps, declarative extensions, selected media import and optional provider gateway | [Apps and integrations](APPS-INTEGRATIONS.md) |
+| 12 | Plan previews, original premium content, size packs, organization roles/approvals/policies and optional durable usage enforcement | [Organizations](ORGANIZATION.md) |
 
 Generative image/video/audio/3D and semantic AI editing **require a connected service**. The app does not include or silently simulate a live model. The video/Code operations use their own [service contract](dist/video-service-contract.txt). See [creative service contract](dist/ai-service-contract.txt) and [photo service contract](dist/photo-ai-contract.txt).
 

@@ -29,7 +29,7 @@ if(kind==='card'){outline=`<rect x="90" y="220" width="620" height="350" rx="12"
 const w=area.w*scale,h=area.h*scale,x=area.x+(area.w-w)/2,y=area.y+(area.h-h)/2;output=svgWrap(`<rect width="800" height="800" fill="#eae5f0"/><ellipse cx="400" cy="720" rx="250" ry="25" fill="#19162912"/>${outline}<image x="${x}" y="${y}" width="${w}" height="${h}" href="${esc(source)}" preserveAspectRatio="xMidYMid meet"/>`,800,800);$('#mockup-preview').innerHTML=output}
 $$('#tool-body select,#tool-body input').forEach(e=>e.oninput=update);$('#mockup-download').onclick=async()=>{try{$('#mockup-status').textContent='Rendering…';const blob=await S.png(output,800,800);S.download(blob,'Dazlix-'+$('#mockup-product').value+'-mockup.png');$('#mockup-status').textContent='PNG ready.'}catch(e){$('#mockup-status').textContent=e.message}};$('#mockup-add').onclick=()=>addSVG(output,800,800);update()}
 window.DazlixTools={open(tool){const fn={qr,signature,graph,names,wheel,palette,fonts,collage,mockup}[tool];if(fn)fn()}};
-const requestedApp=new URLSearchParams(location.search).get('app');if(['qr','mockup'].includes(requestedApp))window.DazlixTools.open(requestedApp);
+const requestedApp=new URLSearchParams(location.search).get('app');if(['qr','mockup'].includes(requestedApp))Promise.resolve(S.ready).then(()=>window.DazlixTools.open(requestedApp)).catch(e=>S.toast(e.message));
 // UTF-8 byte encoding preserves non-ASCII QR content as well as ordinary URLs.
 if(window.qrcode)qrcode.stringToBytes=s=>[...new TextEncoder().encode(s)];
 })();
