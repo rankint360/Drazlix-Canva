@@ -4,7 +4,7 @@ Last updated: **2026-12-03, America/Los_Angeles**. Read the append-only [Record 
 
 ## Current state
 
-**Sets 1–7 and Code are published and verified.** Local tools are operational. Live generative AI is not configured. The developer handoff and GitHub initialization are complete. The verified import and session receipt are recorded in the Register.
+**Sets 1–7 and Code are published and verified. Set 8 is implemented and verified; publication is in progress.** Local tools are operational. Live generative AI is not configured. The developer handoff and GitHub initialization are complete. The verified import and session receipt are recorded in the Register.
 
 - Video/audio editor: https://drazlix-creative-studio.mah-malik-0485.chatgpt.site/video.html
 - Interactive builder: https://drazlix-creative-studio.mah-malik-0485.chatgpt.site/code.html
@@ -42,6 +42,8 @@ Last updated: **2026-12-03, America/Los_Angeles**. Read the append-only [Record 
 | Set 5: captions/exports | Editable timed captions, SRT/VTT, burned-in text, WebM, runtime-supported native MP4, GIF, WAV, PNG, project JSON/drafts | Real-time video export ≤120s/1280px; GIF ≤6s/480px/10fps; other formats require service |
 | Set 5: AI connections | 14 video/audio operation entry points with typed results, preview/apply, discovery, cancellation and session tokens | No live provider configured; all generation/transcription/translation/dubbing fixtures only |
 | Set-4 Code completion | Calculator, quiz, flashcards, poll, timer and checklist recipes; editable JSON; sandboxed preview; standalone HTML; connected code operation | Six validated experience types, no arbitrary generated script execution or shared poll backend |
+| Set 8: brand management | Kits/logos/imagery/system fonts/palettes/guidelines, four template recipes, reusable controlled designs, locked elements, assigned multi-approver reviews/comments/history and PNG/JSON release | Local identities are unverified; controls apply within Brand Studio; no custom font hosting, notifications or cross-editor DRM |
+| Set 8: team/AI | Optional durable role-authenticated central brand service, revision conflicts/current release checks; brand-design typed AI preview/cancellation | Service must be deployed/configured separately; no managed team/SSO or live brand AI provider |
 | Set 7: writing/translation | Drafts/counts/history/local recipes, connected writing and segment translation, SRT and editable-project text round trips, consented media extraction | No live model; local grammar checks are limited; image/PDF/video output is translated text, not reconstructed media |
 | Set 7: sheets/data | CSV grid, A1 formulas/cycle errors, sort/rows/columns, column statistics, bar/line SVG/PNG, Space handoff, connected insights/formula preview | One bounded local grid; no XLSX/multisheet/pivots/cloud spreadsheet collaboration; AI needs a provider |
 | Set 6: slides/docs | Four six-slide deck templates, four visual-document templates, editable/reusable blocks, pages, transitions, notes and scrollable document layouts | No PPTX import, DOCX editing/export, automatic word-processor pagination or licensed external template catalog |
@@ -49,9 +51,11 @@ Last updated: **2026-12-03, America/Los_Angeles**. Read the append-only [Record 
 | Set 6: present/export | Presenter/audience windows, current/next page, timer, notes, blackout, captions; editable PPTX core objects/chart workbook/notes; HTML, PDF/print, PNG/SVG/ZIP/JSON | Web transitions/interactions are retained in HTML, not PPTX; HTML notes omitted unless explicitly included; static fallbacks documented |
 | Set 6: collaboration/offline | Same-browser edit merging/presence; reference authenticated HTTP rooms, revisions, durable files, offline outbox and reconnect merge/conflict copies; cached visual workspace/presenter | Remote endpoint must be run/configured; no managed cloud accounts, character-level OT/CRDT or per-user room roles; session token re-entry after reload |
 
-Detailed limits and rights: [photo notes](dist/PHOTO-README.txt), [creative notes](CREATIVE-TOOLS.md), [AI notes](AI-TOOLS.md), [video/Code notes](VIDEO-TOOLS.md), [visual-workspace notes](SPACE-TOOLS.md), [writing/data notes](WRITING-DATA-TOOLS.md).
+Detailed limits and rights: [photo notes](dist/PHOTO-README.txt), [creative notes](CREATIVE-TOOLS.md), [AI notes](AI-TOOLS.md), [video/Code notes](VIDEO-TOOLS.md), [visual-workspace notes](SPACE-TOOLS.md), [writing/data notes](WRITING-DATA-TOOLS.md), [brand notes](BRAND-TOOLS.md).
 
 ## Requires connection / not yet delivered as live AI
+
+- Set 8 brand-informed generation requires a brand-design service. Centralized team roles/approvals require deploying the included team service; the private static Site has no managed brand backend. [Brand contracts](dist/brand-service-contract.txt).
 
 - Set 7 open-ended writing, semantic rewrite/paraphrase/grammar, translation, image/PDF/video extraction, AI insights and natural-language formulas. [Writing/data contract](dist/words-service-contract.txt). Reconstructed translated media, XLSX/multiple sheets and advanced data analysis remain unbuilt.
 
@@ -67,12 +71,12 @@ The **connection points are implemented**, but these capabilities are unavailabl
 
 ## In progress
 
-- No implementation or publication is pending. Set 7 is published privately; all fourteen suites passed across regression/targeted runs. Final deployment/source identifiers are recorded above and in R009.
+- All sixteen suites passed in the combined regression; final brand suites passed again after draft-recovery support. Private publication and final GitHub receipts are in progress.
 - No live provider integration or scheduled synchronization is configured.
 
 ## Next suggested build order
 
-Sets 5–7 and the pending Code feature were explicitly requested. The remaining items below are recommendations, not claims of completed work.
+Sets 5–8 and the pending Code feature were explicitly requested. The remaining items below are recommendations, not claims of completed work.
 
 1. **Connect one real creative provider through a server adapter.** Choose provider/model, deployment, credentials and budget with the owner. Implement the documented creative/photo/writing-data contracts; include access control, quotas, CORS, bounded assets, cancellation and URL/PDF SSRF defenses. Validate a real image and a real editing round trip before marking live AI complete.
 2. **Add long-running generation jobs and durable generated assets** if video/3D providers need more than the current three-minute request window. Keep keys server-side and record model/version/cost/rights metadata.
@@ -83,6 +87,6 @@ Sets 5–7 and the pending Code feature were explicitly requested. The remaining
 ## Verification and session completion
 
 - Prior app checks passed: Studio/template/generator/export workflows; photo pixel/geometry/mask/SVG/round-trip behavior; typography/media playback and motion export; AI local workflows and all 16 fixture adapter operations; desktop/mobile layout and persistence.
-- `npm run check` passed; all fourteen browser suites passed across regression/targeted runs in Microsoft Edge. Set 7 verifies writing/history/autosave, CSV/formulas/errors, summaries/real chart PNG, SRT/Studio/Space/video translation round trips, Space handoffs, all 14 connected fixture operations, cancellation/stale responses/session credentials and mobile. The existing form test uses native keyboard submission to avoid intermittent iframe pointer-coordinate drift. No live model was qualified. `npm audit` reported zero vulnerabilities. Dependencies are pinned in `package-lock.json`.
+- `npm run check` passed; all sixteen suites passed in the combined Microsoft Edge regression, with final brand suites rerun after draft recovery. Brand checks cover local kits/assets/templates/locks/reviews/real PNG/persistence/mobile, authenticated two-context central workflows, server roles/assigned approval/no self-approval, policy/version invalidation, revision conflicts/current release, durable restart, fixture AI validation/cancellation and session-only tokens. Existing writing, design, media, presentation and sync regressions passed. No live model or external production team service was qualified. `npm audit` reported zero vulnerabilities; dependencies remain pinned.
 - GitHub initial import `79cfbc0b9503b86a9b3ddb9dad9b425ada008054` was fetched into a fresh clone; all 95 tracked file blobs matched the prepared source, and the bundled original history verified. The session receipt is a subsequent documentation commit.
 - Every future session must update this file and the Register, commit intended files and push GitHub. See [AGENTS.md](AGENTS.md). A push is complete only after the remote branch SHA matches the local pushed commit.

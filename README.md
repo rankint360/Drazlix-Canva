@@ -6,7 +6,7 @@ A static, browser-local graphic design suite with photo editing, typography, mot
 
 - Canonical source: https://github.com/rankint360/Drazlix-Canva
 - Existing private Site: https://drazlix-creative-studio.mah-malik-0485.chatgpt.site
-- Studio: `/studio.html`; photo editor: `/photo.html`; typography: `/studio.html?creative=type`; AI workspace: `/studio.html?ai=design`; video/audio: `/video.html`; interactive experiences: `/code.html`; slides/docs/boards: `/space.html`; writing/translation/sheets: `/words.html`.
+- Studio: `/studio.html`; photo editor: `/photo.html`; typography: `/studio.html?creative=type`; AI workspace: `/studio.html?ai=design`; video/audio: `/video.html`; interactive experiences: `/code.html`; slides/docs/boards: `/space.html`; writing/translation/sheets: `/words.html`; brand kits/templates/reviews: `/brand.html`.
 - GitHub source visibility is public. The existing hosted Site remains owner-private; these are separate access policies.
 
 ## Run locally
@@ -28,7 +28,7 @@ npm run check
 npm test
 ```
 
-Run an affected subset with `npm test -- video-qa.cjs video-service-qa.cjs code-qa.cjs`. The tests start their own local server on port 8080; stop an existing preview first. To use an installed Microsoft Edge instead of downloaded Chromium, set `DRAZLIX_BROWSER_CHANNEL=msedge`. The fourteen suites use Playwright, Sharp and jsQR only as development dependencies. Test media and screenshots go to ignored `tests/artifacts/`. Model integration tests use fixtures, not paid services. Dependency versions are declared in `package.json` and pinned by `package-lock.json`; use `npm ci` for reproducible installs.
+Run an affected subset with `npm test -- video-qa.cjs video-service-qa.cjs code-qa.cjs`. The tests start their own local server on port 8080; stop an existing preview first. To use an installed Microsoft Edge instead of downloaded Chromium, set `DRAZLIX_BROWSER_CHANNEL=msedge`. The sixteen suites use Playwright, Sharp and jsQR only as development dependencies. Test media and screenshots go to ignored `tests/artifacts/`. Model integration tests use fixtures, not paid services. Dependency versions are declared in `package.json` and pinned by `package-lock.json`; use `npm ci` for reproducible installs.
 
 ## What is included
 
@@ -42,6 +42,7 @@ Run an affected subset with `npm test -- video-qa.cjs video-service-qa.cjs code-
 | 5 + pending Code item | Video/audio timeline editing, effects, recording, captions, exports, video service adapter and six interactive experience types | [Video and Code tools](VIDEO-TOOLS.md) |
 | 6 | Presentations/templates/transitions/presenter/notes, visual documents, reusable blocks, whiteboards, mixed interactive content, offline drafts, optional revision-based collaboration and PPTX/PDF/HTML exports | [Visual workspace](SPACE-TOOLS.md) |
 | 7 | Writing revisions/local recipes, connected drafting/translation/extraction/insights/formulas, CSV sheets, formula engine, statistics and chart exports | [Writing/data workspace](WRITING-DATA-TOOLS.md) |
+| 8 | Brand kits/assets/guidelines, controlled reusable templates/designs, assigned reviews, release checks, optional authenticated central team service and brand-design AI adapter | [Brand Studio](BRAND-TOOLS.md) |
 
 Generative image/video/audio/3D and semantic AI editing **require a connected service**. The app does not include or silently simulate a live model. The video/Code operations use their own [service contract](dist/video-service-contract.txt). See [creative service contract](dist/ai-service-contract.txt) and [photo service contract](dist/photo-ai-contract.txt).
 
@@ -60,6 +61,7 @@ Generative image/video/audio/3D and semantic AI editing **require a connected se
 | `dist/code*.js`, `code.html`, `code.css` | Safe interactive specification, recipe/AI builder, sandboxed preview and HTML export |
 | `dist/space*.js`, `space.html`, `space.css`, `present.*` | Visual workspace, templates, exports, presenter/audience view, storage, offline cache and sync client |
 | `dist/words*.js`, `words.html`, `words.css` | Writing/translation UI, bounded formula/CSV/chart engine, IndexedDB draft and session-only writing service adapter |
+| `dist/brand*.js`, `brand.html`, `brand.css`, `scripts/brand-server.cjs` | Brand library/controls/reviews/exports, typed generation adapter and optional durable authenticated team service |
 | `scripts/collaboration-server.cjs` | Optional authenticated, durable local/HTTPS-compatible room synchronization service |
 | `dist/assets/`, `dist/vendor/` | Branding, original media, credited stock samples and licensed libraries |
 | `scripts/`, `tests/` | Static preview, syntax checks and browser regression suites |
@@ -70,6 +72,10 @@ The application is vanilla HTML/CSS/JavaScript. Studio uses schema-1 JSON docume
 ## Optional visual-workspace collaboration
 
 The app works locally without this service. For remote rooms, follow [SPACE-TOOLS.md](SPACE-TOOLS.md) and the [sync protocol](dist/space-sync-contract.txt), set a random `DRAZLIX_SYNC_TOKEN`, then run `npm run sync:serve`. The reference service listens on loopback port 8787, persists ignored `.local-sync` room files, and requires an allowed Origin/token. No hosted endpoint or user-account system is provisioned. Network recovery resumes a configured room queue; after reloading, enter the session token again.
+
+## Optional centralized brand team
+
+Brand Studio works locally; its local identities are unverified workflow simulations. Configure `DRAZLIX_BRAND_MEMBERS`, then run `npm run brand:serve` for the reference shared library with member roles, locked controls, assigned approvals and revision-checked release. See [BRAND-TOOLS.md](BRAND-TOOLS.md) and the [contracts](dist/brand-service-contract.txt). No managed brand backend, SSO or AI model is deployed; remote use requires your own HTTPS service/origin configuration. Tokens are session-only.
 
 ## Original source history
 

@@ -10,3 +10,5 @@ playwright-report/
 test-results/
 
 .local-sync/
+
+.brand-team/

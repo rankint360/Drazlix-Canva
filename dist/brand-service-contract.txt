@@ -1,0 +1,33 @@
+Drazlix Brand Studio — team service and AI contracts
+
+TEAM SERVICE
+GET /brand with Authorization: Bearer <member session token>
+-> {revision:number,updated:ISO,hub:{schema:"drazlix-brand-1",kits:[],templates:[],projects:[]},actor:{id,name,role},members:[{id,name,role}]}
+No member tokens are returned. Identity comes from the server's configured token mapping.
+
+POST /brand with same bearer token, Content-Type: application/json, If-Match: "<revision>"
+Supported bodies:
+{type:"save-kit",kit:{...}} — owner only; canonicalizes and increments version; invalidates affected reviews.
+{type:"save-template",template:{...}} — owner only; validates kit compliance/locks; increments version; invalidates affected reviews.
+{type:"create-project",templateId} — owner/editor; sets owner to authenticated member and creates draft from compliant template.
+{type:"save-project",projectId,name,document} — author editor or owner; verifies locked source blocks/assets and active palette/fonts/images/logo; increments design revision and resets review.
+{type:"submit",projectId,assigned:[memberId,...]} — author/owner; exact current kit/template versions required. At least one unique eligible owner/approver, never the author. All must approve.
+{type:"decide",projectId,decision:"approve"|"reject"} — assigned owner/approver only, pending state only, no author self-approval or repeat decisions. Reject -> changes-requested. Unanimous approval -> approved.
+{type:"comment",projectId,text} — any non-viewer; server actor/time, bounded comments.
+{type:"release",projectId} — any authenticated reader; current version/compliance and required approval checked; -> {revision,name,document,status}. Does not increment library revision. Stale If-Match prevents a stale browser release.
+Successful mutation -> full GET-shaped response with next revision. Conflict ->409 error; role/policy/content rejection ->422; bad token401, disallowed Origin403, too-large request413. Invalid JSON returns an error. Do not automatically retry a conflicted write without refreshing/reconciling.
+
+The reference service scripts/brand-server.cjs persists an atomic revisioned JSON library, serializes mutations, and binds loopback. Configure DRAZLIX_BRAND_MEMBERS (1–50 records id/name/role/token, owner required, unique ids/tokens >=24 chars), DRAZLIX_BRAND_DIR, DRAZLIX_BRAND_PORT and exact DRAZLIX_BRAND_ORIGINS. See BRAND-TOOLS.md. Never commit tokens, member configuration or .brand-team user data. Deploy behind HTTPS for remote use. Tokens are memory-only in the client, cleared on reload/disconnect; no cookies are sent. Client GET15s, refresh20s and mutation30s limits. Response/request budget28MB. CORS is not a replacement for member authentication.
+
+One library per service, all members can read it, no public invitations/notifications/SSO/multi-tenant ACL. Local identities/review logs are unverified simulations. The server never accepts an imported entire hub, member identity, role, approval status or audit log from the browser as authorization. Exported files/copies edited outside Brand Studio are not DRM/lock protected. Review controls apply to the Brand Studio workflow and current release endpoint.
+
+BRAND-DESIGN AI SERVICE (separate endpoint)
+GET <endpoint> -> {name:"Your provider adapter",operations:["brand-design"]}
+POST same endpoint, optional Authorization bearer, credentials omitted:
+{schema:1,operation:"brand-design",prompt:"brief (max3000 chars)",kit:{...assets,colors,fonts,voice/guidelines...},template:{...document,locked,controls...},document:{current one-page Space draft}}
+-> {changes:[{id:"unlocked-block-id",text?:"copy",color?:"#6236e8",fill?:"#ffffff",fontFamily?:"Arial",fontSize?:42,bold?:true,align?:"left",x?:70,y?:200,w?:900,h?:300}]}
+Only these keys; up to40 unique block ids. Cannot change a locked block, asset src, template controls or project status; no unknown fields, markup, executable code, external URLs, arbitrary new blocks or data schemas. Colors/fonts/images/logo and design bounds must satisfy the current template/kit. All result changes are validated against a cloned document and previewed before explicit application. Saving creates a new draft/review state. Provider keys belong on the server.
+
+HTTPS required; loopback HTTP allowed in development. URL credentials/fragments rejected. Exact CORS origin, GET/POST/OPTIONS, Authorization/Content-Type required. Discovery max100KB, generation response max1MB, timeout180s and AbortSignal cancellation. Cancelled responses cannot apply even if the adapter ignores abort. Changed library, selected design or draft makes the result stale. Session AI token is never persisted. The user deliberately sends the selected kit's assets/template/draft when choosing Generate; do not use private assets beyond authorized generation. No server/model/paid account is preconfigured. Local recipe is copy placement, not AI generation.
+
+Brand schema details, practical limits, tests and deployment requirements are documented in BRAND-TOOLS.md. Studio's earlier brand extraction/Brandify and creative provider contracts remain separate and compatible.

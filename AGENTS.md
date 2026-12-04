@@ -48,3 +48,10 @@ The owner explicitly requested: “Push each build and updates to this repo afte
 - The bounded formula parser must never use eval, Function, network functions or executable provider code. Preserve cycle/reference/error handling and CSV export escaping. Raw formula CSV is explicitly requested separately.
 - Translation applies validated text segments to captured source paths. Preserve geometry/assets/timings and exact ids; do not claim image/PDF/video reconstruction when returning extracted/translated text. Original source provenance is session-only; reimport is required after reload for structured export.
 - Retain preview/apply, cancellation and stale-result protection; run both words suites after modifying these workflows.
+
+## Brand Studio
+
+- `drazlix-brand-1` local and remote libraries stay separate. Never import local approval logs as authenticated team approvals; `.brand-team` is ignored user data.
+- Keep role/identity checks in the server; never trust a browser-provided actor/status/audit field. Authors cannot self-approve; decisions belong to assigned reviewers and the current design/kit/template versions. Edits and upstream version changes reset review.
+- Preserve locked block and underlying asset equality, palette/font/image/logo checks, typed generation, preview/cancellation/stale protection and server revision checks at release. Exported copies outside Brand Studio are not DRM protected.
+- Session member/provider tokens must never enter IndexedDB, exports, URLs or tracked member configuration. Run both brand suites when changing these flows. No managed team backend/SSO or live brand-design provider is preconfigured.
