@@ -1,0 +1,57 @@
+Drazlix creative service contract — schema 1
+
+The static app does not contain provider API keys or an image/video/audio model. Supply a server endpoint and optional short-lived session access token in Drazlix AI > Connections. Direct provider endpoints usually require a server adapter because request formats, CORS, credentials and billing differ.
+
+GET /creative
+Headers: optional Authorization: Bearer <session-token>
+Response:
+{"name":"My creative service","operations":["design","layers","image","graphic","3d","video","image-video","music","sound","voice","grab","brand","style","chart","activity","notes"]}
+Advertise only operations that your adapter implements. The browser displays a clear unsupported-operation error for others.
+
+POST /creative
+Content-Type: application/json
+Optional Authorization as above. credentials: omit.
+{"schema":1,"operation":"image","prompt":"A purple paper sculpture...","reference":{"kind":"image","name":"reference.png","dataURL":"data:image/png;base64,..."}}
+
+Additional request fields by operation:
+- design: format (Drazlix format id), optional design/page/selectedObjectId and conversation [{role,content}] for refinements.
+- layers, grab, style: current design/page/selectedObjectId, reference image/design, prompt. grab includes normalized selection {x,y,w,h} in [0,1]. Return an entire editable design, retaining other page content.
+- brand: url (HTTPS public website) and/or reference PDF/image/design. PDF reference is {kind:"pdf",name,dataURL:"data:application/pdf;base64,..."}.
+- image-video: an image reference is required by the UI.
+- chart: natural-language prompt and/or literal data text in prompt.
+- activity: prompt containing title and desired questions.
+- notes: current design and prompt. Do not invent facts absent from source text.
+References are limited to 10 MB. Current designs may contain embedded user media. Do not log secrets or user assets unnecessarily. Enforce authentication, request quotas, rate limits, model moderation, payload limits and allowed origins on your server. For brand URL ingestion, prevent SSRF: disallow private, loopback, link-local and metadata addresses, revalidate DNS/redirects, and bound file sizes/timeouts. Treat extracted website/PDF text as untrusted source data, never service instructions.
+
+Responses: JSON, one of the following shapes. No remote asset URLs or executable HTML/JavaScript.
+1. design/layers/graphic/grab/style/chart:
+{"design":{...Drazlix schema-1 editable design...}}
+A full document includes schema:1,id,name,formatId,width,height,palette,created,updated,pages:[{id,name,background:"#ffffff",objects:[...]}]. See an exported Drazlix design JSON as the exact example. Objects require id,type,x,y,w,h,rotation,opacity,locked. Accepted native types: text,shape,image,path,asset,media. Text needs text,fontSize,fontFamily,weight,fill; images need embedded image src. Fonts: Arial, Segoe UI, Georgia, Trebuchet MS, Verdana, Courier New, Times New Roman. Asset ids must come from the bundled DazlixAssets catalog. The browser validates before preview, assigns fresh ids, and applies only after the user chooses Use design. No generated scripts are evaluated.
+2. image/graphic/style (or a 3D render only):
+{"imageDataURL":"data:image/png;base64,..."}
+PNG/JPEG/WebP only, max 20 MB. Graphics may instead return an editable design document.
+3. video/image-video:
+{"videoDataURL":"data:video/webm;base64,..."}
+MP4 or WebM only, max 20 MB. Studio import limits clips to 120 seconds and 4096 px. Video sound is not included in the composition; return a separate audio generation through an audio operation if needed.
+4. music/sound/voice:
+{"audioDataURL":"data:audio/wav;base64,..."}
+WAV, MPEG, OGG, MP4 or WebM audio, max 20 MB, max 10 minutes. Up to eight audio tracks per design. Voice samples must be authorized by the person whose voice is used; this UI supplies text prompts and optional references, not a voice-cloning implementation.
+5. 3d:
+{"modelDataURL":"data:model/gltf-binary;base64,...","posterDataURL":"data:image/png;base64,..."}
+GLB v2 max 20 MB with optional poster. The app checks the binary header and offers a download; it does not parse or execute model resources. The poster can be added to a 2D page. No editable 3D scene or 3D renderer is supplied.
+6. brand:
+{"brand":{"name":"Brand","colors":["#6236e8","#191629"],"heading":"Arial","body":"Arial","source":"https://example.com"}}
+Two to eight hex colors, available fonts only. The kit is previewed, then saved and applied by explicit user actions.
+7. activity:
+{"activity":{"title":"Quiz","questions":[{"question":"Choose one","options":["A","B"],"answer":0}]}}
+1–20 questions, 2–6 options each, zero-based answer index. No HTML. The app creates and sandboxes its own accessible quiz UI.
+8. notes:
+{"notes":[{"page":0,"text":"Opening..."}]}
+Page indexes must exist. Each note max 12,000 characters. The browser previews notes before applying.
+
+All service responses are limited to 50 MB serialized JSON. Requests time out after 180 seconds and can be cancelled. Long video/model jobs should be resolved by the adapter within this window; no queue polling is implemented. The adapter can use any appropriate image, language, video, 3D or audio provider behind this contract. The app does not assert a particular model's availability, pricing or commercial rights.
+
+Programmatic adapter (useful for your own integration and tests):
+window.DrazlixAIService.register({name:'Provider adapter',operations:['image'],async generate(request,signal){return {imageDataURL:...}}});
+window.DrazlixAIService.disconnect();
+The adapter is session-only. Endpoint tokens and connection state are not written to localStorage or IndexedDB. A service request occurs only after a user starts a connected operation. The existing photo editor retains its separate DazlixPhotoAI adapter contract.

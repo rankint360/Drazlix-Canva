@@ -1,0 +1,186 @@
+[
+  {
+    "id": "photo-flower",
+    "kind": "photo",
+    "name": "Full bloom",
+    "src": "assets/creative/flower.jpg",
+    "credit": "Raajan Angathevar",
+    "license": "CC0 1.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Flower_(152544041).jpeg",
+    "tags": "flower nature stock photo"
+  },
+  {
+    "id": "photo-coffee",
+    "kind": "photo",
+    "name": "Coffee break",
+    "src": "assets/creative/coffee.jpg",
+    "credit": "Kurt Kaiser",
+    "license": "CC0 1.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Coffee,_expresso.jpg",
+    "tags": "coffee nature stock photo"
+  },
+  {
+    "id": "photo-earth",
+    "kind": "photo",
+    "name": "The Blue Marble",
+    "src": "assets/creative/earth.jpg",
+    "credit": "NASA / Apollo 17 crew",
+    "license": "Public domain (NASA / US government)",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Blue_Marble.jpg",
+    "tags": "earth nature stock photo"
+  },
+  {
+    "id": "gif-sparkle",
+    "kind": "gif",
+    "name": "Sparkle spin",
+    "src": "assets/creative/sparkle.gif",
+    "credit": "Dazlix",
+    "license": "Dazlix original \u00b7 reuse permitted",
+    "source": "",
+    "tags": "animated gif sparkle",
+    "original": true
+  },
+  {
+    "id": "gif-orbit",
+    "kind": "gif",
+    "name": "Color orbit",
+    "src": "assets/creative/orbit.gif",
+    "credit": "Dazlix",
+    "license": "Dazlix original \u00b7 reuse permitted",
+    "source": "",
+    "tags": "animated gif orbit",
+    "original": true
+  },
+  {
+    "id": "gif-confetti",
+    "kind": "gif",
+    "name": "Confetti loop",
+    "src": "assets/creative/confetti.gif",
+    "credit": "Dazlix",
+    "license": "Dazlix original \u00b7 reuse permitted",
+    "source": "",
+    "tags": "animated gif confetti",
+    "original": true
+  },
+  {
+    "id": "music-soft-horizon",
+    "kind": "music",
+    "name": "Soft Horizon",
+    "src": "assets/creative/soft-horizon.wav",
+    "credit": "Dazlix",
+    "license": "Dazlix original \u00b7 reuse permitted",
+    "source": "",
+    "tags": "original ambient music loop soft-horizon",
+    "original": true
+  },
+  {
+    "id": "music-bright-ideas",
+    "kind": "music",
+    "name": "Bright Ideas",
+    "src": "assets/creative/bright-ideas.wav",
+    "credit": "Dazlix",
+    "license": "Dazlix original \u00b7 reuse permitted",
+    "source": "",
+    "tags": "original ambient music loop bright-ideas",
+    "original": true
+  },
+  {
+    "id": "sfx-pop",
+    "kind": "sfx",
+    "name": "Pop",
+    "src": "assets/creative/pop.wav",
+    "credit": "Dazlix",
+    "license": "Dazlix original \u00b7 reuse permitted",
+    "source": "",
+    "tags": "sound effect pop",
+    "original": true
+  },
+  {
+    "id": "sfx-chime",
+    "kind": "sfx",
+    "name": "Chime",
+    "src": "assets/creative/chime.wav",
+    "credit": "Dazlix",
+    "license": "Dazlix original \u00b7 reuse permitted",
+    "source": "",
+    "tags": "sound effect chime",
+    "original": true
+  },
+  {
+    "id": "sfx-whoosh",
+    "kind": "sfx",
+    "name": "Whoosh",
+    "src": "assets/creative/whoosh.wav",
+    "credit": "Dazlix",
+    "license": "Dazlix original \u00b7 reuse permitted",
+    "source": "",
+    "tags": "sound effect whoosh",
+    "original": true
+  },
+  {
+    "id": "sfx-click",
+    "kind": "sfx",
+    "name": "Click",
+    "src": "assets/creative/click.wav",
+    "credit": "Dazlix",
+    "license": "Dazlix original \u00b7 reuse permitted",
+    "source": "",
+    "tags": "sound effect click",
+    "original": true
+  },
+  {
+    "id": "lottie-star-pulse",
+    "kind": "lottie",
+    "name": "Star Pulse",
+    "src": "assets/creative/star-pulse.json",
+    "credit": "Dazlix",
+    "license": "Dazlix original \u00b7 reuse permitted",
+    "source": "",
+    "tags": "lottie vector animation star-pulse",
+    "original": true
+  },
+  {
+    "id": "lottie-orbit-dots",
+    "kind": "lottie",
+    "name": "Orbit Dots",
+    "src": "assets/creative/orbit-dots.json",
+    "credit": "Dazlix",
+    "license": "Dazlix original \u00b7 reuse permitted",
+    "source": "",
+    "tags": "lottie vector animation orbit-dots",
+    "original": true
+  },
+  {
+    "id": "lottie-confetti-burst",
+    "kind": "lottie",
+    "name": "Confetti Burst",
+    "src": "assets/creative/confetti-burst.json",
+    "credit": "Dazlix",
+    "license": "Dazlix original \u00b7 reuse permitted",
+    "source": "",
+    "tags": "lottie vector animation confetti-burst",
+    "original": true
+  },
+  {
+    "id": "video-fluid",
+    "kind": "video",
+    "name": "Fluid color",
+    "src": "assets/creative/fluid.webm",
+    "credit": "Dazlix",
+    "license": "Dazlix original \u00b7 reuse permitted",
+    "source": "",
+    "tags": "original abstract motion background video Fluid color",
+    "original": true
+  },
+  {
+    "id": "video-shapes",
+    "kind": "video",
+    "name": "Playful geometry",
+    "src": "assets/creative/shapes.webm",
+    "credit": "Dazlix",
+    "license": "Dazlix original \u00b7 reuse permitted",
+    "source": "",
+    "tags": "original abstract motion background video Playful geometry",
+    "original": true
+  }
+]

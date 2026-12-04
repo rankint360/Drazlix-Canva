@@ -1,0 +1,65 @@
+# Drazlix status
+
+Last updated: **2026-12-03, America/Los_Angeles**. Read the append-only [Record Register](RECORD_REGISTER.md) for history, evidence and publication receipts.
+
+## Current state
+
+**Four feature sets are implemented and published on the existing private Site.** Local tools are operational. Live generative AI is not configured. This session adds the durable developer handoff and initial GitHub synchronization; the sync result is recorded in the Register.
+
+- Canonical GitHub: https://github.com/rankint360/Drazlix-Canva (`main`).
+- Private app: https://drazlix-creative-studio.mah-malik-0485.chatgpt.site
+- Last published application source: `4ca295d2c41dcd36c148bada52f55f56c364b6a3`.
+- Deployment: `appgdep_6b12317de728819180653edd188717dc`, succeeded.
+- Version: `appgprj_6b10fa5695448191b492439fc7a8cea5~appgver_b0a002ecf8048191b61400dcdcab3278`.
+- GitHub source is public; the Site audience remains owner-private.
+- Stack: static vanilla JS, SVG/Canvas, Web Worker, IndexedDB. No server, accounts, cloud document storage or live collaboration.
+
+## Built and verified
+
+| Area | Delivered behavior | Limits / remaining work |
+| --- | --- | --- |
+| Foundation | Original branding/icons, responsive homepage, template browsing and curated visual directions | Legacy `Dazlix` spelling remains in code/UI; `Drazlix` is the repository/project name |
+| Set 1: design | 21 formats, 120 editable templates, pages/layers, history, uploads, drawing, collages, merchandise mockups, reusable templates, palettes/font pairings; QR, signature, name and graph tools | Mockups are local design previews; no print ordering or external fulfillment |
+| Set 1: exports | PNG, SVG, editable JSON, multi-page image ZIP, browser print/PDF, physical sizes and bleed | RGB workflow; no CMYK/prepress service |
+| Set 2: photos | Crop/circle crop, resize/rotate/flip/straighten, local color and enhancement controls, filters/effects, masks/cutouts/backgrounds, text/emoji/watermark overlays, frames, local repair | Color-selection segmentation and local repair are approximate; upscale resamples existing detail |
+| Set 2: SVG/integration | Static SVG editing/sanitization, rasterization, geometric vector tracing, editable photo sessions, Studio selected-image round trip | Photo SVG export normally embeds raster pixels; tracing is not semantic reconstruction |
+| Set 3: typography | Curved/wave/flag/twist layouts, spacing, shadow/outline/hollow/neon/glitch, vector extrusion, six text animations | Styled letter rendering ≤180 characters; warped text uses one line |
+| Set 3: assets/media | Seven editable grids, 66 original vector assets, 17 credited starter media items, local GIF/video/audio/Lottie imports, playback, audio track controls | Small curated library, not an external stock subscription; shape-based restricted Lottie |
+| Set 3: motion | Current-page WebM with separate audio mix; animated SVG for native text; static exports retained | 2–10 seconds, ≤1280 px WebM, real-time rendering; source video sound omitted; animated SVG posters for imported media |
+| Set 4: local creation | Layout-recipe prompts/refinement, color-layer separation, local object extraction/repositioning, proportional resize, text animation | Not an open-ended language model; no semantic photo-to-editable-text reconstruction |
+| Set 4: branding | Saved brand kits, vector/text Brandify, image/design palette extraction, reference style match, decorative accents | Raster media pixels remain unchanged; local palette match is not neural style transfer |
+| Set 4: presentations | Editable literal-data bar charts, downloadable interactive HTML quizzes/scoring, per-page speaker notes and local outlines | Rich activity formats and advanced presentation export are not built |
+| Set 4: service integration | 16-operation creative adapter, discovery, reference upload, validated preview/apply/download, session token, cancellation/timeout | Fixture-tested only; no live model, API account, billing or hosted adapter configured |
+
+Detailed limits and rights: [photo notes](dist/PHOTO-README.txt), [creative notes](CREATIVE-TOOLS.md), [AI notes](AI-TOOLS.md).
+
+## Requires connection / not yet delivered as live AI
+
+- Open-ended conversational design; semantic Magic Layers and complex Magic Grab/background reconstruction.
+- Image/graphic generation; 3D GLB generation; video and image-to-video.
+- AI music, sound effects and voice generation.
+- Brand extraction from a website URL or PDF; deeper style transfer; natural-language AI chart/activity/note generation.
+- Photo model-based replacement, fill/expansion, restoration/unblur, text removal, anime/headshot/face editing, semantic background removal and model upscaling.
+
+The **connection points are implemented**, but these capabilities are unavailable until a compatible service is connected. Contracts: [creative](dist/ai-service-contract.txt) and [photo](dist/photo-ai-contract.txt). 3D outputs download as GLB, with an optional 2D poster; a 3D editor/viewer is not implemented.
+
+## In progress
+
+- Current handoff session: records, portable QA runner and GitHub initialization. See the latest Register entry for final checks/push result.
+- No provider integration or additional feature build is currently running. No scheduled sync is configured.
+
+## Next suggested build order
+
+These are recommendations for the next developer, not claims of completed work or a user-approved fifth feature set.
+
+1. **Connect one real creative provider through a server adapter.** Choose provider/model, deployment, credentials and budget with the owner. Implement the documented creative/photo contracts; include access control, quotas, CORS, bounded assets, cancellation and URL/PDF SSRF defenses. Validate a real image and a real editing round trip before marking live AI complete.
+2. **Add long-running generation jobs and durable generated assets** if video/3D providers need more than the current three-minute request window. Keep keys server-side and record model/version/cost/rights metadata.
+3. **Improve adaptive layouts and complex extraction** beyond proportional resize and flat-color separation. Preserve editable schema and existing exports; add checks against real, authorized input images.
+4. **Decide the next product feature set with the owner.** Cloud projects, accounts, collaboration, expanded media licensing, presentation/video timelines and a 3D viewer are possible extensions, not existing features.
+5. **Resolve naming and production hardening deliberately.** Confirm `Drazlix` versus `Dazlix`, then migrate names safely. Audit accessibility, malformed imports and export performance; retain the dependency lockfile and add CI for future updates.
+
+## Verification and session completion
+
+- Prior app checks passed: Studio/template/generator/export workflows; photo pixel/geometry/mask/SVG/round-trip behavior; typography/media playback and motion export; AI local workflows and all 16 fixture adapter operations; desktop/mobile layout and persistence.
+- New test runner: `npm run check`, then `npm test`. Requires Playwright/Sharp and Chromium, or an installed supported browser channel.
+- Every future session must update this file and the Register, commit intended files and push GitHub. See [AGENTS.md](AGENTS.md). A push is complete only after the remote branch SHA matches the local pushed commit.

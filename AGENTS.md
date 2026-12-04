@@ -1,0 +1,35 @@
+# Drazlix contributor and agent instructions
+
+## Start each session
+
+1. Read `README.md`, `STATUS.md`, and the latest entries in `RECORD_REGISTER.md`.
+2. Inspect `git status`, current branch, remotes and recent commits. Fetch the canonical GitHub repository before editing. Preserve uncommitted user work and remote commits.
+3. Confirm the requested scope. The next-build list is a proposed roadmap, not authorization for unrelated work, paid API use, sharing changes or destructive actions.
+
+## Standing owner instruction: document and push every session
+
+The owner explicitly requested: “Push each build and updates to this repo after each session.” The canonical repository is `https://github.com/rankint360/Drazlix-Canva`.
+
+- After every build, fix or documentation session, append a dated entry to `RECORD_REGISTER.md` with request, concrete changes/files, verification, limitations, remaining work, and GitHub/deployment outcome.
+- Update `STATUS.md` to reflect what actually works, what requires a provider, active work, and the next suggested steps. Distinguish tested behavior from intentions.
+- Commit all intended project changes and these records, then push to the canonical repository without asking again for routine authorized synchronization. Respect branch protection; use a feature branch/PR if required and report that location.
+- Before pushing, inspect the diff and ensure it contains no credentials, private user uploads, browser databases, temporary packages or generated QA output. Retain required source assets and license notices.
+- Never force-push, rewrite published history, discard unrelated work, or change repository/Site visibility without explicit authorization.
+- Verify the pushed branch SHA against local HEAD. Record blockers accurately if authentication, permissions, networking or branch policy prevents a push; never claim it succeeded.
+- Instructions do not create an unattended background sync. A future agent must read and follow them; no scheduled automation is configured.
+
+## Implementation and validation
+
+- `dist/` is the deployable app and source. Preserve existing visual branding and browser-local behavior unless the owner requests changes.
+- Do not present local recipes, color separation, resampling or nearby-pixel patches as generative/semantic AI. Live generation needs a connected server; keys belong on that server. Optional endpoint tokens remain session-only.
+- Preserve schema-1 JSON import/export, local drafts, existing object types and Studio ↔ Photo handoff. Validate generated/imported content before applying it. Do not evaluate provider-supplied HTML or JavaScript.
+- Run `npm run check` and the browser suites affected by a code change. `npm test` runs all current suites with a local server. Documentation-only changes need link/path and diff checks, not an unnecessary full browser rerun.
+- Keep test output in `tests/artifacts/` (ignored). Add reusable tests when meaningful; do not commit user media or environment-specific credentials.
+
+## Hosting
+
+- GitHub is the canonical source handoff. Sites maintains a separate publication source and deployment workflow. Preserve both histories; do not replace one with an unrelated repository.
+- Read the available Sites skill before hosted application edits. Reuse project `appgprj_6b10fa5695448191b492439fc7a8cea5` from `.openai/hosting.json`; never create a replacement Site for this project.
+- Current Site is owner-private. Public GitHub source does not authorize public hosting.
+- Publish hosted app changes through the Sites workflow when authorized by the task and skill, then record the exact source SHA, deployment/version identifiers and URL. Documentation-only GitHub work does not require redeploying unchanged app assets.
+- Never persist or expose source-write credentials. If temporary remotes are removed by a publishing helper, re-add the token-free GitHub remote and verify it before session-end push.

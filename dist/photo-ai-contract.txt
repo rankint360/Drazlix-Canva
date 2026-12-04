@@ -1,0 +1,58 @@
+DAZLIX PHOTO AI ADAPTER CONTRACT
+
+No AI provider is configured by default. Local photo tools require no model or external image service.
+
+The connection dialog accepts a backend HTTPS endpoint, or an HTTP localhost development endpoint. It stores the connection and optional short-lived session token in memory for this tab only. Keep permanent provider API keys on the backend. The backend must authenticate and authorize requests as appropriate for your deployment and support browser CORS from the Site origin.
+
+GET <endpoint>
+Optional header: Authorization: Bearer <session token>
+Response JSON: {"name":"Your image service","operations":["replace","fill","expand","restore","remove-text","anime","headshot","face","remove-background","upscale"]}
+List only operations your backend actually implements.
+
+POST <endpoint>
+Content-Type: application/json
+Optional header: Authorization: Bearer <session token>
+Body:
+{
+ "operation":"replace",
+ "imageDataURL":"data:image/png;base64,...",
+ "maskDataURL":"data:image/png;base64,...",
+ "prompt":"Replace the selected object; preserve everything else.",
+ "settings":{"selection":{"x":100,"y":80,"w":250,"h":160},"width":1200,"height":900}
+}
+
+Mask semantics: white pixels indicate the selected area to edit; black pixels indicate areas to preserve. Coordinates use full working-image pixels. For operations without a selected area, selection is null and the mask is black. Your adapter must translate this mask to the provider's required mask convention.
+
+Success JSON:
+{"imageDataURL":"data:image/png;base64,..."}
+PNG, JPEG, or WebP base64 data URLs are accepted, up to 40 MB of encoded text. The editor fits returned images to its 4096 px working edge. Model outputs replace the working image and remain undoable. Return an error HTTP status on failure.
+
+Advanced registration:
+window.DazlixPhotoAI.register({
+ name: 'Your backend',
+ operations: ['replace','fill'],
+ async process(request) {
+  const response = await fetch('/api/photo-edit', {
+   method: 'POST', headers: {'Content-Type':'application/json'},
+   body: JSON.stringify(request)
+  });
+  if (!response.ok) throw new Error('Image editing failed');
+  return response.json();
+ }
+});
+
+Only a connection capability check is sent when connecting. Image bytes are sent when the user runs a supported AI operation. Image data is not included in the initial GET request.
+
+MODEL ROUTING CANDIDATES (checked December 3, 2026)
+- OpenAI GPT-Image-2.6 Sunburst: precise generative editing.
+- OpenAI GPT-Image-2.6 Flare: faster generation/editing previews.
+- Gemini Nano Banana 2.1: conversational image editing.
+- Bria RMBG 3.0: background removal.
+- Real-ESRGAN: self-hosted restoration and upscaling.
+Confirm model access, supported operations, terms, and costs with each provider.
+
+Documentation:
+https://developers.openai.com/api/docs/guides/image-prompting
+https://ai.google.dev/gemini-api/docs/pricing
+https://docs.bria.ai/whats-new/rmbg-3
+https://github.com/xinntao/Real-ESRGAN/

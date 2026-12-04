@@ -1,0 +1,87 @@
+# Drazlix Record Register
+
+This is the append-only project change and handoff ledger. Dates use America/Los_Angeles. Early entries are reconstructed from conversation, retained source commits, existing notes and test results; they are not claimed to be contemporaneous session logs. Git commit dates may use UTC and differ from the local calendar date.
+
+## Entry format for future sessions
+
+Use a new numbered entry with: local date; user request; completed steps and files; tests/evidence; limitations and unfinished work; next step; source commit/branch and verified GitHub push; deployment outcome when applicable. Never record secrets or user uploads. Do not erase prior limitations when a feature is later completed; add the new evidence and update STATUS.md.
+
+## R001 — Foundation and design direction — 2026-12-02–03
+
+**Request:** Develop the Drazlix/Dazlix identity, design system, logo/icons/social assets, then a modern graphic-design homepage.
+
+**Completed:** Original SVG branding and icon assets, responsive homepage, curated sample designs, template previews and working entry points. Built as static HTML/CSS/JS under `dist/`; published through Sites with private access. Naming evolved in conversation; older `Dazlix` globals and labels are still active.
+
+**Evidence:** Retained source history begins at `91fbbca`; foundation and initial Studio work are present by `7feb52c`. Homepage desktop/mobile screenshots are retained in the repository. Exact feature-to-commit attribution for the earliest iterations is reconstructed, not independently asserted.
+
+**Next at that time:** Build editable graphic-design tools.
+
+## R002 — Set 1: graphic design and content creation — 2026-12-03
+
+**Request:** Template-based designs, reusable templates, collages, drawing, mockups, print merchandise layouts, color/font resources and QR/signature/name/graph generators.
+
+**Completed:** SVG Studio canvas; schema-1 editable documents; 21 formats and 120 templates; pages, layers, positioning, properties, history and local saves; uploads, drawing, photo collage slots, mockups; palettes/font pairings; working generators; PNG/SVG/JSON/ZIP and browser print/PDF exports. Files: `studio.html`, `studio.js`, `studio.css`, `studio-data.js`, `studio-tools.js` and assets.
+
+**Verification:** Browser tests exercised templates, edits, dragging, Undo/Redo, saves/uploads, collage, QR decoding, charts, names/signatures, color/font tools, mockups, pages, exports/imports, persistence and mobile panels. No browser errors or HTTP failures in retained passing results. Current portable suite: `tests/studio-qa.cjs`.
+
+**Limits:** Browser-local persistence; print/mockup previews do not place orders; RGB exports. No cloud collaboration.
+
+**Next at that time:** Photo editor and Studio handoff.
+
+## R003 — Set 2: photos and image editing — 2026-12-03
+
+**Request:** Geometry, adjustments, enhancement/effects, backgrounds/cutouts, overlays, AI editing entry points and SVG/vector conversion. The owner chose “Ship local tools with AI connection points.”
+
+**Completed:** Standalone Photo editor, worker pixel processing, geometry and filters, local masks/color-based background removal, repair/overlays/text/frames, SVG sanitization and vector tracing, editable sessions/local drafts, Studio selected-image round trip. Files: `photo.html`, `photo.css`, `photo.js`, `photo-engine.js`, `photo-worker.js`, `photo-ai.js`, `studio-photo.js`, `PHOTO-README.txt`, and `photo-ai-contract.txt`.
+
+**Evidence:** Source baseline `352469ae7b20f6001648fb70d2f8390c3abd3c8e`. Passing photo QA covered adjustment pixels, crop/rotation/resize/circle transparency, masks/brushes, backgrounds, overlays, history, persistence, SVG sanitization/trace, AI gating, image exports and mobile layout. Integration was fixture-tested, not a live model. Current suite: `tests/photo-qa.cjs`.
+
+**Limits:** Local enhancements/repair and simple segmentation are approximations. Generative edits, semantic removal, AI restoration/upscaling, anime/headshots and face editing require a provider. No provider configured.
+
+**Next at that time:** Text/typography, decorative assets and media.
+
+## R004 — Set 3: typography, decorative assets and motion — 2026-12-03
+
+**Request:** Curved/effected/3D/animated text; grids; icons/clip art/stickers/textures/bubbles; stock/media samples; glitch, Lottie and lettering warps.
+
+**Completed steps:** Added editable styled text rendering and bounds/validation; original 66-item vector catalog; seven photo grids; 17 credited starter media items; local GIF/video/audio/Lottie import/playback; audio controls; current-page WebM and native-text animated SVG exports. Wired controls into Studio, preserved still exports and existing tools. Added MIT vendor notices and original media reuse permissions. Source notes: `CREATIVE-TOOLS.md`.
+
+**Fixes during QA:** Corrected generated WebM duration metadata; added stock photos to the upload library for grid fill; fixed a startup ordering race so saved documents with new media reopen correctly.
+
+**Verification:** 35 text layout/effect combinations produced valid SVG; PNG rendering worked. GIF, video and Lottie frames changed over time. Actual exported WebM had changing video frames, finite duration and one audio track. Grids, invalid-asset rejection, animated SVG, persistence and mobile UI passed. Existing Studio and photo suites passed again.
+
+**Source:** `fbd7ead0ea5f2efac5ca608dc2cdb7aefd1965f8`.
+
+**Publication:** Succeeded, owner-private. Deployment `appgdep_6b122eca2bf081919a943866a038c352`; version `appgprj_6b10fa5695448191b492439fc7a8cea5~appgver_f554e59c97c881918f5605705d4609f7`.
+
+**Limits:** Styled text ≤180 characters; restricted shape-based Lottie; bounded browser media imports. WebM is real-time, current page, 2–10 seconds, ≤1280 px; added audio supplies the soundtrack. Animated SVG only animates native text. Library is curated, not an external stock service.
+
+**Next at that time:** AI design and creative generation workspace.
+
+## R005 — Set 4: AI design and creative generation — 2026-12-03
+
+**Request:** Conversational design, Magic Layers, image/graphic/3D/video/audio generators, Magic Grab/Animate/Resize, URL/PDF branding, Brandify, style match, decoration, charts, activities and notes.
+
+**Completed steps:** Created the Drazlix AI workspace with local recipe-based design preview/refinement, flat-image color layers, manual-region cutout/reposition/nearby-pixel patch, proportional resize, staggered text animation, saved brand kits, vector/text Brandify, reference palette/font matching, editable accents, literal-data charts, HTML quizzes and speaker notes. Added a working 16-operation service adapter with discovery, references, typed validation, preview-before-apply, cancellation, session-only tokens and download/import controls. Exposed homepage/rail entry points. Files: `ai-engine.js`, `ai-service.js`, `ai-ui.js`, `ai.css`, `ai-service-contract.txt`, Studio/homepage wiring and `AI-TOOLS.md`.
+
+**Fixes during QA:** Corrected cutout patch buffer application and asset IDs; ensured cancellation works while generation is busy; validated notes; preserved correct media suffixes; wrapped recipe headlines; awaited brand validation before applying.
+
+**Verification:** Local workflow, Undo, object extraction, brand/style/decor, resize, chart/animation controls, quiz scoring, notes persistence and mobile layout passed. All 16 service operations passed fixture tests, including invalid-result rejection, unsupported operation errors, cancellation, HTTP discovery and token clearing. Real video export remained playable with audio. Studio/photo regressions passed. No paid/live model call was made.
+
+**Source:** `4ca295d2c41dcd36c148bada52f55f56c364b6a3`.
+
+**Publication:** Succeeded, owner-private, at https://drazlix-creative-studio.mah-malik-0485.chatgpt.site/studio.html?ai=design . Deployment `appgdep_6b12317de728819180653edd188717dc`; version `appgprj_6b10fa5695448191b492439fc7a8cea5~appgver_b0a002ecf8048191b61400dcdcab3278`.
+
+**Remaining:** Connect and verify a real server/provider for generative capabilities. URL/PDF brand extraction and semantic photo reconstruction are service-dependent. GLB downloads/posters are supported; no 3D scene editor exists. Local recipes and approximations are clearly labeled.
+
+## R006 — Records, developer handoff and GitHub synchronization — 2026-12-03
+
+**Request:** Create a Record Register and STATUS.md covering completed steps, remaining/in-progress work and next builds; push all project source/records to `rankint360/Drazlix-Canva`; push updates after every future session.
+
+**Completed steps:** Inspected retained source/history and notes. Confirmed the target GitHub repository is public, empty, and writable by the connected owner account. Added this Register, `STATUS.md`, `README.md`, and durable `AGENTS.md` session-end commit/push instructions. Preserved the original seven-commit source history in a verified `history/sites-source.bundle`; GitHub receives a new import commit because native Git authentication is unavailable in this environment. The bundle retains the exact original commits and can be cloned independently. Added `.gitignore`, development dependency declarations, a Node static server, syntax/JSON checks and six portable browser suites adapted from passing historical QA. Excluded generated test output, environment files, dependencies and deployment archives from future commits; retained original application assets, credit/contract files, vendor notices and historical screenshots.
+
+**Verification / GitHub receipt:** Pending final checks and initial push; append the actual result below before reporting completion.
+
+**Deployment:** No redeployment needed for this documentation/test-harness session; published application assets remain at the R005 baseline. GitHub sync does not itself deploy Sites.
+
+**Next:** Implement a real creative service only after the owner selects provider/account/budget/deployment. Until then, use the functioning local tools and fixture-tested adapters. No fifth feature set has been specified.
