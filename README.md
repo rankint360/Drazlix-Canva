@@ -97,3 +97,7 @@ Update the Record Register and Status on every session. Commit source, documenta
 GitHub synchronization does not deploy the Site. For hosted application changes, follow the available Sites skill: reuse `.openai/hosting.json`, retain the private audience, use its credential/source helper, publish the exact verified source, and record the deployment result. Never store temporary Sites credentials in Git or a remote URL.
 
 All original media and vendor notices are retained. Media credits are in `dist/creative-media.json`; detailed rights and practical limits are in `CREATIVE-TOOLS.md`. No blanket license is asserted for the entire repository.
+
+## Apps and integrations
+
+Open `/apps.html` for set 11. Local creative apps work immediately; external accounts require a configured optional gateway. Read [APPS-INTEGRATIONS.md](APPS-INTEGRATIONS.md) for setup, extension contracts, provider limits and verification.

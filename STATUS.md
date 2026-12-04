@@ -4,7 +4,7 @@ Last updated: **2026-12-04, America/Los_Angeles**. Read the append-only [Record 
 
 ## Current state
 
-**Sets 1–10 and Code are published and verified.** Local tools are operational. Live generative AI is not configured. The developer handoff and GitHub initialization are complete. The verified import and session receipt are recorded in the Register.
+**Sets 1–10 and Code are published and verified. Set 11 is built and verified; publication is in progress.** Local tools are operational. Live generative AI is not configured. The developer handoff and GitHub initialization are complete. The verified import and session receipt are recorded in the Register.
 
 - Video/audio editor: https://drazlix-creative-studio.mah-malik-0485.chatgpt.site/video.html
 - Interactive builder: https://drazlix-creative-studio.mah-malik-0485.chatgpt.site/code.html
@@ -23,6 +23,14 @@ Last updated: **2026-12-04, America/Los_Angeles**. Read the append-only [Record 
 - Version: `appgprj_6b10fa5695448191b492439fc7a8cea5~appgver_8d1b898a20c88191a1ed81adbf66c21e`.
 - GitHub source is public; the Site audience remains owner-private.
 - Stack: static vanilla JS, SVG/Canvas, Web Worker, IndexedDB. Set 6 adds Service Worker caching, same-browser collaboration and an optional durable Node sync service; no managed remote backend/account system is deployed.
+
+## Set 11 — Apps and integrations
+
+Verification: all 22 suites passed in a combined Microsoft Edge regression; syntax, JSON, handoff links, diff and credential-pattern checks passed; npm audit reported zero vulnerabilities. Desktop/mobile screenshots inspected.
+
+Built: searchable marketplace with 11 apps, local installation, four working local-tool links, consented YouTube embedding, reviewed declarative extensions, session-only gateway connections, raster preview/download/editable-design handoff. Optional member-scoped reference gateway implements Drive image import, Photos Picker import, Slack/Teams messaging, OpenAI Images and Imagen. See [APPS-INTEGRATIONS.md](APPS-INTEGRATIONS.md).
+
+Remaining: deploy gateway; provision OAuth/API accounts and refresh; qualify live provider flows; durable billing/message receipts; public marketplace submissions/review and billing; pagination beyond first 100 assets; broader media/native-document imports; YouTube metadata API. No live external account is connected and no paid generation or real message was exercised.
 
 ## Built and verified
 

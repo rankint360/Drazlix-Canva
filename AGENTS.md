@@ -71,3 +71,10 @@ The owner explicitly requested: “Push each build and updates to this repo afte
 - Local password protection/decryption uses qpdf WebAssembly. Never persist/log opening passwords or automatically send them to adapters. Worker jobs are bounded/cancellable; plaintext workfiles include document/signature data and must remain an explicit export.
 - Service results are typed, size/magic checked and reviewed; never evaluate remote extension scripts/macros. Tokens remain session-only. Preserve explicit file-upload consent, cancellation and output-type checks.
 - Vendored PDF resources/worker/WASM/fonts/notices are deployable source; keep the precise PDF ZIP ignore exception. Use npm run vendor:files from pinned dependencies when updating assets and retain licenses. Run both files suites and inspect rendered PDF outputs after meaningful PDF changes.
+
+
+## Apps Marketplace
+
+- Keep extension manifests declarative, typed and non-executable. Require reinstallation after a manifest change. Never forward a gateway member token to a different extension endpoint. Tokens are session-only.
+- Provider secrets and channel authorization belong on the member-scoped gateway, never in static source. Keep explicit send/generate consent, request IDs, fixed provider URLs and selected-only Photos imports. Receipts are process-local; do not claim durable delivery or safe retries across restart.
+- Run both apps suites when modifying marketplace/gateway flows. Real messages and paid generation require explicit authorization; fixtures are the development default. See APPS-INTEGRATIONS.md for remaining production work.
