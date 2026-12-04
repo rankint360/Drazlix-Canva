@@ -16,3 +16,5 @@ test-results/
 .team-space/
 
 !dist/vendor/pdf/pdf-resources.zip
+
+.org-space/

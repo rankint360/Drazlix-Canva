@@ -4,7 +4,7 @@ Last updated: **2026-12-04, America/Los_Angeles**. Read the append-only [Record 
 
 ## Current state
 
-**Sets 1–11 and Code are published and verified.** Local tools are operational. Live generative AI is not configured. The developer handoff and GitHub initialization are complete. The verified import and session receipt are recorded in the Register.
+**Sets 1–11 and Code are published and verified. Set 12 is built and verified; publication is in progress.** Local tools are operational. Live generative AI is not configured. The developer handoff and GitHub initialization are complete. The verified import and session receipt are recorded in the Register.
 
 - Video/audio editor: https://drazlix-creative-studio.mah-malik-0485.chatgpt.site/video.html
 - Interactive builder: https://drazlix-creative-studio.mah-malik-0485.chatgpt.site/code.html
@@ -23,6 +23,14 @@ Last updated: **2026-12-04, America/Los_Angeles**. Read the append-only [Record 
 - Version: `appgprj_6b10fa5695448191b492439fc7a8cea5~appgver_67b53038001481918951fd0dc28fe42b`.
 - GitHub source is public; the Site audience remains owner-private.
 - Stack: static vanilla JS, SVG/Canvas, Web Worker, IndexedDB. Set 6 adds Service Worker caching, same-browser collaboration and an optional durable Node sync service; no managed remote backend/account system is deployed.
+
+## Set 12 — Premium and organization features
+
+Verification: all 24 suites passed in a combined Microsoft Edge regression. Focused org/apps suites, syntax/JSON checks, handoff links, diff review, credential-pattern scan and zero-vulnerability npm audit passed. Desktop/mobile screenshots were inspected; all three size-pack ZIP entries were independently parsed and validated.
+
+Built: Free/Pro/Business/Enterprise Drazlix plan definitions and local previews; 12 editable template variants plus 12 original artworks, plan-aware access and three-size ZIP exports; collection drafts; optional authenticated organization console and durable single-process service for roles/suspension/seat limits, independent approvals, audit export and Enterprise integration/sharing policy. Connected Apps gateway generation is checked against durable monthly organization allowances before provider egress. See [ORGANIZATION.md](ORGANIZATION.md).
+
+Remaining: deploy organization service/gateway and real member/provider credentials, billing/plan provisioning, SAML/OIDC SSO/SCIM/MFA/domain verification, licensed stock subscriptions, new-member invitations/provisioning UI, unified identity/ACL across earlier services, distributed storage/locking/compliance audit. Local preview is not paid access; static original recipes are not DRM. Existing local tools remain available. No real provider generation or message was sent.
 
 ## Set 11 — Apps and integrations
 

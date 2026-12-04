@@ -78,3 +78,11 @@ The owner explicitly requested: “Push each build and updates to this repo afte
 - Keep extension manifests declarative, typed and non-executable. Require reinstallation after a manifest change. Never forward a gateway member token to a different extension endpoint. Tokens are session-only.
 - Provider secrets and channel authorization belong on the member-scoped gateway, never in static source. Keep explicit send/generate consent, request IDs, fixed provider URLs and selected-only Photos imports. Receipts are process-local; do not claim durable delivery or safe retries across restart.
 - Run both apps suites when modifying marketplace/gateway flows. Real messages and paid generation require explicit authorization; fixtures are the development default. See APPS-INTEGRATIONS.md for remaining production work.
+
+
+## Premium and organizations
+
+- Local plan preview is not authenticated access or billing. Do not claim SSO/SCIM/MFA/stock licensing without implementation and qualification. Static original recipes are not DRM. Keep earlier local tools available.
+- Organization identities/roles/plan/usage are server-owned. Protect independent approvals, last active owner, suspended access and CAS revisions. Run one org service writer per store; do not share its JSON directory across processes. Ignore .org-space user data.
+- Bound Apps gateway must fail closed on organization checks and reserve usage before provider egress. Count uncertain provider outcomes; never automatically retry a reserved request across restart. Browser member tokens cannot call gateway-only routes; never expose orgToken in browser discovery or logs. Policies apply only to the bound gateway, not other services.
+- Run both org and apps suites when changing entitlements/gateway binding; document remaining identity/billing/provisioning work in ORGANIZATION.md and STATUS.md.

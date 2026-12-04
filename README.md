@@ -101,3 +101,7 @@ All original media and vendor notices are retained. Media credits are in `dist/c
 ## Apps and integrations
 
 Open `/apps.html` for set 11. Local creative apps work immediately; external accounts require a configured optional gateway. Read [APPS-INTEGRATIONS.md](APPS-INTEGRATIONS.md) for setup, extension contracts, provider limits and verification.
+
+## Premium and organization features
+
+Open `/organization.html` for plan previews, the original content library, size packs, member administration, approvals, policy and usage. Real permissions/usage are enforced by an optional organization service and its Apps gateway binding. See [ORGANIZATION.md](ORGANIZATION.md) for configuration, contracts and remaining billing/identity/stock integration work.
