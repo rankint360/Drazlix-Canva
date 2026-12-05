@@ -28,7 +28,7 @@ npm run check
 npm test
 ```
 
-Run an affected subset with `npm test -- video-qa.cjs video-service-qa.cjs code-qa.cjs`. The tests start their own local server on port 8080; stop an existing preview first. To use an installed Microsoft Edge instead of downloaded Chromium, set `DRAZLIX_BROWSER_CHANNEL=msedge`. The twenty-eight suites use Playwright, Sharp and jsQR only as development dependencies. Test media and screenshots go to ignored `tests/artifacts/`. Model integration tests use fixtures, not paid services. Dependency versions are declared in `package.json` and pinned by `package-lock.json`; use `npm ci` for reproducible installs.
+Run an affected subset with `npm test -- video-qa.cjs video-service-qa.cjs code-qa.cjs`. The tests start their own local server on port 8080; stop an existing preview first. To use an installed Microsoft Edge instead of downloaded Chromium, set `DRAZLIX_BROWSER_CHANNEL=msedge`. The twenty-nine suites use Playwright, Sharp and jsQR only as development dependencies. Test media and screenshots go to ignored `tests/artifacts/`. Model integration tests use fixtures, not paid services. Dependency versions are declared in `package.json` and pinned by `package-lock.json`; use `npm ci` for reproducible installs.
 
 ## What is included
 
@@ -116,3 +116,8 @@ Run npm start and open `/hub.html` to initialize the shared local workspace. XLS
 ## Local engineering 0.14.0
 
 Expanded workbooks, Space accessibility authoring and unified local managed-project controls: [LOCAL-ENGINEERING.md](LOCAL-ENGINEERING.md). Use the Hub to open a managed project and save shared revisions, assign editors or restore content versions. These local service workflows need npm start, without third-party credentials. The default regression runner has 28 suites.
+
+
+## Creative workflows 0.15.0
+
+Use `/workflows.html` for Bulk Create, synchronized components, custom fonts, the shared library/trash, campaign drafts/reports, persistent research and scheduled template creation, developer tokens and the workspace creator catalog. Run the bundled service with npm start. [Supported workflows and limits](WORKFLOW-PLATFORM.md) · [API/MCP/SDK guide](dist/developer-api.html). The full runner now has 29 suites. Live ads, semantic AI and commercial payouts are not configured or claimed.

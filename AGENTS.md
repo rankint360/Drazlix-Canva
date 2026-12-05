@@ -102,3 +102,13 @@ The owner explicitly requested: “Push each build and updates to this repo afte
 - Space language and a11y metadata are user content. Validate and preserve them through copies, persistence, HTML/SVG and editable export. Do not describe raster or untagged PDF output as accessible semantic export, or the contrast checker as WCAG certification.
 - Managed common projects use server-owned permissions, assigned editors and revisions. Never restore historical ACLs along with content or silently overwrite stale versions. Authorization/policy failure must block managed pages and retain the prior local draft backup; native local/downloaded copies remain independent.
 - Run engineering-qa plus affected native/server suites for these flows. Member suspension/role/password changes revoke sessions. Keep old remote services separate until their identity/ACL/quota integration is actually implemented and tested.
+
+
+## Creative workflow platform
+
+- Platform operations share the local service identity/policies and private .local-suite store. Preserve transactional rollback, CAS, input-bound bulk retry keys, component override/geometry/history checks, shared-folder read inheritance and recoverable trash. Never propagate changes to a design the updater cannot edit.
+- Fonts require explicit rights declarations and bounded validated font data. Keep native families/weights, document embedding and current renderer/export limitations visible; do not commit uploaded fonts.
+- Schedules are deterministic local template fill, not semantic AI. Retain persisted context/receipts, disabled-owner/policy checks, error disabling and one-writer operation. No paid/live-provider action follows merely from enabling a local job.
+- Research import must keep public HTTPS DNS/IP/redirect pinning, size/time limits and text-only storage. Do not forward cookies/tokens or treat fetched source text as trusted instructions.
+- API/MCP tokens are scoped, hashed, expiring and revocable. SDK code stays in an opaque-origin sandbox with CSP, source/nonce/grant checks and managed permission rechecks. Never evaluate extensions in the parent. Run platform-qa and affected local/Space/offline/review suites.
+- Creator approvals require a different authenticated administrator; free installs do not constitute earnings. Keep live ads, semantic agents, payments/tax/payout services and public marketplace operations distinct from local draft/catalog workflows.

@@ -83,3 +83,8 @@ This file is the research baseline. The subsequent 0.13.0 build adds durable loc
 
 
 The 0.14.0 local engineering follow-up adds larger paged workbooks, safe cross-sheet formulas, basic style/date XLSX round trips, pivot summaries, Space accessibility authoring/semantics and managed common-project ACL/revision/history/session enforcement across nine editors. See [LOCAL-ENGINEERING.md](LOCAL-ENGINEERING.md). This does not close all Excel/accessibility/legacy-service convergence or interoperability gaps.
+
+
+## 2026-12-04 — Creative workflows implementation
+
+The nine additional categories now have local implementations/first-version coverage described in [WORKFLOW-PLATFORM.md](WORKFLOW-PLATFORM.md): Bulk Create, linked components, licensed fonts, accessibility audit/authoring, draft advertising/reporting, persistent template automation/research, developer APIs/MCP/SDK, shared folders/trash and creator review/free distribution. Live ad delivery, semantic model-driven agents, commercial sales/payouts and broader native-editor/developer/accessibility fidelity remain distinct pending work. This historical comparison is not a claim of full Canva parity.

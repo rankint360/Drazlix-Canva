@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Drazlix developer guide</title><link rel="stylesheet" href="apps.css"><style>main{max-width:1000px;margin:auto;padding:32px}pre{white-space:pre-wrap;background:#f4efff;padding:20px;border-radius:12px;overflow-wrap:anywhere}p,li{line-height:1.7}</style><body><header><a class="logo" href="index.html">Drazlix ✦</a><nav><a href="workflows.html#developers">Developer tokens</a><a href="space.html">Space editor</a></nav></header><main><h1>Your workspace.<br>Your creative tools.</h1><p>API v1 runs on the bundled Node service. Issue a seven-day scoped token in Workflows → Developers. The server stores its hash. Every operation retains member, project and workspace policy checks. Keep tokens out of URLs, source and exported designs.</p><h2>Design / Autofill API</h2><pre>POST http://127.0.0.1:8080/api/v1/design-list
+Authorization: Bearer YOUR_TOKEN
+Content-Type: application/json
+
+{}
+
+POST /api/v1/design-export
+{"id":"PROJECT_ID","format":"svg"}
+
+POST /api/v1/bulk-create
+{"template":"SPACE_PROJECT_ID","revision":1,
+ "rows":[["Name"],["Ada"],["Sam"]],
+ "bindings":[{"block":"TEXT_BLOCK_ID","field":"text","column":"Name"}],
+ "requestId":"RETAIN_A_UNIQUE_REQUEST_ID_FOR_RETRIES"}</pre><p>Endpoints use POST JSON. Read, write and export scopes are independent. POST /api/v1/catalog lists operations and bounds. Export returns JSON with SVG pages or HTML. API v1 reads/exports native JSON for all common editors and edits/renders Space designs; it is not a headless browser/PDF renderer for every editor. Bulk Create supports 1–100 data rows and 50 headings, local image asset IDs/names and numeric chart-column bindings.</p><h2>MCP</h2><p>Endpoint: <code>http://127.0.0.1:8080/mcp</code>. Use the same bearer token. Stateless JSON-response transport supports initialize, ping, tools/list and tools/call at protocol baseline 2025-03-26. GET returns 405; server-initiated SSE is not offered. Origin/Host checks and loopback binding remain. This uses personal tokens, not OAuth discovery.</p><pre>POST /mcp
+Authorization: Bearer YOUR_TOKEN
+Content-Type: application/json
+Accept: application/json, text/event-stream
+
+{"jsonrpc":"2.0","id":1,"method":"initialize",
+ "params":{"protocolVersion":"2025-03-26","capabilities":{},
+ "clientInfo":{"name":"My client","version":"1"}}}
+
+{"jsonrpc":"2.0","id":2,"method":"tools/call",
+ "params":{"name":"design_list","arguments":{}}}</pre><p>Tools: design_list, design_read, design_export, autofill, asset_list and accessibility_audit. Notifications return 202. Remote access needs HTTPS hosting. <a href="https://modelcontextprotocol.io/specification/2025-03-26/basic/transports">MCP transport specification</a>.</p><h2>In-editor SDK v1</h2><p>Space → Developer runs reviewed HTML in an isolated frame. Grant read/insert/export permissions explicitly. Download the example there. Include a script whose src is exactly drazlix-sdk.js; the host replaces it with the bundled SDK.</p><pre>await DrazlixSDK.ready;
+const design = await DrazlixSDK.getDocument();
+await DrazlixSDK.insertText("A useful addition");
+const svg = await DrazlixSDK.exportSVG();</pre><p>Source-window and per-session nonce checks protect the bridge. Network, forms, popups and top navigation are blocked. Only these typed commands are exposed, and managed permissions are rechecked. Close to revoke. The SDK currently supports Space; remote extension distribution, arbitrary editor internals and OAuth need further implementation.</p></main><script src="accessibility.js"></script></body></html>

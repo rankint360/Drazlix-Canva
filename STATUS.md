@@ -6,7 +6,7 @@ Last updated: **2026-12-04, America/Los_Angeles**. Start here, then read the app
 
 **All 12 areas have local tools and optional integration contracts; full Canva parity is not complete.** The hosted Site is owner-private; GitHub source is public. Native local workflows work without accounts. External AI, remote teams, publishing, paid stock, billing and enterprise identity require separately deployed/configured services; they are not automatically live because the UI exists.
 
-The 0.14.0 local engineering build passed validation; GitHub/private publication receipts follow. It adds expanded workbooks, accessibility authoring and unified local managed-project controls. See [LOCAL-ENGINEERING.md](LOCAL-ENGINEERING.md) for delivered behavior and precise limits. Earlier receipts remain historical evidence until the new publication is verified.
+The 0.15.0 creative workflows build is implemented locally. Final focused platform verification passed; GitHub push and private publication are blocked by a renewed connector transport failure. See [WORKFLOW-PLATFORM.md](WORKFLOW-PLATFORM.md) for delivered local capabilities and exact remaining engineering/external dependencies. The connector outage from R018 has recovered; version history confirmed the interrupted 0.14.0 deployment was not saved. This build includes those changes and will publish them together. The old deployment IDs below remain historical until new publication is verified.
 
 - Canonical source: https://github.com/rankint360/Drazlix-Canva (`main`).
 - Private app: https://drazlix-creative-studio.mah-malik-0485.chatgpt.site .
@@ -72,4 +72,26 @@ Detailed implementation notes: [photo](dist/PHOTO-README.txt), [typography/asset
 
 ## 0.14.0 build result
 
-Spreadsheet scale/workbook/style/pivot tools, Space accessibility authoring/export semantics and common managed-project permissions/revisions/history/session controls are implemented. All 28 suites passed. GitHub and private publication receipts follow. Remaining engineering and external configuration are distinct in LOCAL-ENGINEERING.md. Native local copies are independent; older remote services retain separate identities.
+Spreadsheet scale/workbook/style/pivot tools, Space accessibility authoring/export semantics and common managed-project permissions/revisions/history/session controls are implemented. All 28 suites passed. GitHub build and progress records are pushed. Private publication and the final outage-note push are pending connector recovery. Remaining engineering and external configuration are distinct in LOCAL-ENGINEERING.md. Native local copies are independent; older remote services retain separate identities.
+
+
+## Publication recovery handoff
+
+The new Site source `47bdd60bb5430198451c151282284617124c1a2b` was pushed and packaged at `C:/Users/JV/Documents/Codex/2026-12-02/li/outputs/Drazlix-Local-Engineering-deploy.tar.gz`. All 178 browser assets match that source. The save-and-private-deploy call returned a transport error; no version or deployment ID was received. Repeated version-list checks and a GitHub connector read failed at https://chatgpt.com/backend-api/ps/mcp. Native Git confirms remote main is `17be56bd8c2e5da1af89efa16d1df0da80f4912e`; a noninteractive native push fallback could not obtain credentials through Windows Credential Manager. No private publication success is claimed.
+
+When connectors recover, list the existing Site versions first and match source `47bdd60bb5430198451c151282284617124c1a2b` before retrying any save. Resume an existing saved version/deployment when present; otherwise use the retained unchanged archive and source. Preserve owner-only access. Then push these final local STATUS/Record Register notes and verify GitHub HEAD. The tested application and initial R018 progress/verification records are already on GitHub; these final recovery notes remain local pending synchronization.
+
+
+## 0.15.0 active build
+
+Implemented local Bulk Create, synchronized Space components, custom-font management/embedding, campaign drafts/imported analytics/packages, persistent context/public-page research/scheduled template filling, scoped APIs/MCP/Space SDK, shared asset folders/discovery/trash and independently reviewed workspace creator distribution. Accessibility authoring and its API audit are included with their existing Space/HTML/SVG limits. Focused new/native/server/navigation checks passed; a combined 29-suite run was started but its final result was unavailable. A clean complete rerun and publication remain pending. See WORKFLOW-PLATFORM.md before treating external launch, AI or payout operations as complete.
+
+
+## Current handoff blocker
+
+The 0.15.0 files and records are local and unpushed: GitHub create_tree failed twice at the connector HTTP transport endpoint. The last verified remote main remains 17be56bd8c2e5da1af89efa16d1df0da80f4912e until fetched again. Final platform-qa passed; focused native/offline/navigation checks passed; syntax/audit checks passed. Do not claim a complete combined 29-suite result or new deployment. WORKFLOW-PLATFORM.md records the implemented capabilities and pending external/engineering work. Resume full verification, remote inspection/push and owner-private Site publication when transport recovers.
+
+
+## Latest synchronization retry
+
+GitHub connectivity recovered on the latest retry. The 0.15.0 implementation and current records are being synchronized; verify the final remote commit from the session handoff. The private Site publication and confirmed combined 29-suite result remain pending; this push does not claim either.
